@@ -97,6 +97,14 @@ test('private answers can be imported, practiced, exported, and never need an ac
   await expect(page.locator('.answer-script-card')).toBeVisible();
   await expect(page.locator('.answer-script')).toContainText('line-following robot');
   await expect(page.locator('.record-card__flag')).toContainText('已开口');
+  await page.getByRole('button', { name: '播放我的录音', exact: true }).click();
+  await expect
+    .poll(() =>
+      page
+        .locator('audio.recorded-audio')
+        .evaluate((element) => (element as HTMLAudioElement).currentTime),
+    )
+    .toBeGreaterThan(0);
 
   await page.getByRole('button', { name: '下一题', exact: true }).click();
   await expect(

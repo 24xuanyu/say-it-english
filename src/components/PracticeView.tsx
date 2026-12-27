@@ -1,5 +1,6 @@
 import {
   Fragment,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -19,6 +20,8 @@ import {
   LoaderCircle,
   Lock,
   Mic,
+  Pause,
+  Play,
   RotateCcw,
   Sparkles,
   Square,
@@ -60,6 +63,38 @@ interface RecordingPanelProps {
   hasRecordedCurrent: boolean;
 }
 
+const MIC_DEVICE_KEY = 'say-it-mic-device-v1';
+
+interface AudioInputDevice {
+  deviceId: string;
+  label: string;
+}
+
+function cleanMicLabel(label: string): string {
+  return label.replace(/^(默认值|通信)\s*-\s*/, '');
+}
+
+async function measureRecordingPeak(url: string): Promise<number | null> {
+  if (typeof AudioContext === 'undefined') return null;
+  try {
+    const blob = await (await fetch(url)).blob();
+    const context = new AudioContext();
+    const decoded = await context.decodeAudioData(await blob.arrayBuffer());
+    let peak = 0;
+    for (let channel = 0; channel < decoded.numberOfChannels; channel += 1) {
+      const samples = decoded.getChannelData(channel);
+      for (let index = 0; index < samples.length; index += 1) {
+        const value = Math.abs(samples[index]);
+        if (value > peak) peak = value;
+      }
+    }
+    await context.close();
+    return peak;
+  } catch {
+    return null;
+  }
+}
+
 export function RecordingPanel({
   recorder,
   hasRecordedCurrent,
@@ -69,12 +104,120 @@ export function RecordingPanel({
     elapsedMs,
     recordingUrl,
     error,
+    activeDeviceLabel,
     start,
     stop,
     maxDurationMs,
   } = recorder;
   const isRecording = status === 'recording';
   const isRequesting = status === 'requesting';
+  const [devices, setDevices] = useState<AudioInputDevice[]>([]);
+  const [preferredDeviceId, setPreferredDeviceId] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(MIC_DEVICE_KEY) || 'default';
+    } catch {
+      return 'default';
+    }
+  });
+  const recordedAudioRef = useRef<HTMLAudioElement>(null);
+  const [recordingPlaying, setRecordingPlaying] = useState(false);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
+  const [quietRecording, setQuietRecording] = useState(false);
+
+  const refreshDevices = useCallback(async () => {
+    const mediaDevices =
+      typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined;
+    if (!mediaDevices?.enumerateDevices) return;
+    try {
+      const list = await mediaDevices.enumerateDevices();
+      const inputs = list
+        .filter(
+          (device) =>
+            device.kind === 'audioinput' &&
+            device.deviceId &&
+            device.deviceId !== 'default' &&
+            device.deviceId !== 'communications' &&
+            !/^(默认值|通信)\s*-/.test(device.label),
+        )
+        .map((device, index) => ({
+          deviceId: device.deviceId,
+          label: device.label || `麦克风 ${index + 1}`,
+        }));
+      setDevices(inputs);
+    } catch {
+      // Device enumeration can be blocked; the default microphone still works.
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshDevices();
+    const mediaDevices = navigator.mediaDevices;
+    const onDeviceChange = () => void refreshDevices();
+    mediaDevices?.addEventListener?.('devicechange', onDeviceChange);
+    return () => mediaDevices?.removeEventListener?.('devicechange', onDeviceChange);
+  }, [refreshDevices]);
+
+  useEffect(() => {
+    if (status === 'recording' || status === 'ready' || status === 'error') {
+      void refreshDevices();
+    }
+  }, [status, refreshDevices]);
+
+  const selectedDeviceId =
+    preferredDeviceId === 'default' ||
+    devices.length === 0 ||
+    devices.some((device) => device.deviceId === preferredDeviceId)
+      ? preferredDeviceId
+      : 'default';
+
+  const chooseDevice = (deviceId: string) => {
+    setPreferredDeviceId(deviceId);
+    try {
+      if (deviceId === 'default') {
+        window.localStorage.removeItem(MIC_DEVICE_KEY);
+      } else {
+        window.localStorage.setItem(MIC_DEVICE_KEY, deviceId);
+      }
+    } catch {
+      // A blocked storage area should not prevent choosing a microphone.
+    }
+  };
+
+  useEffect(() => {
+    setRecordingPlaying(false);
+    setPlaybackError(null);
+    setQuietRecording(false);
+    if (!recordingUrl) return;
+    let cancelled = false;
+    void (async () => {
+      const peak = await measureRecordingPeak(recordingUrl);
+      if (!cancelled && peak !== null && elapsedMs >= 250 && peak < 0.002) {
+        setQuietRecording(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [recordingUrl, elapsedMs]);
+
+  const toggleRecordedPlayback = async () => {
+    const audio = recordedAudioRef.current;
+    if (!audio) return;
+    setPlaybackError(null);
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    audio.muted = false;
+    audio.volume = 1;
+    try {
+      await audio.play();
+    } catch {
+      setPlaybackError(
+        '没能开始播放。请点音频条里的播放键再试，或刷新页面后重新录音。',
+      );
+    }
+  };
 
   const buttonLabel = isRequesting
     ? '正在请求麦克风权限'
@@ -146,13 +289,43 @@ export function RecordingPanel({
               <span className="recording-ready__time">{formatClock(elapsedMs)}</span>
             </div>
             <audio
+              ref={recordedAudioRef}
               className="recorded-audio"
               controls
+              preload="metadata"
               src={recordingUrl}
               aria-label="我的录音回放"
+              onPlay={() => setRecordingPlaying(true)}
+              onPause={() => setRecordingPlaying(false)}
+              onEnded={() => setRecordingPlaying(false)}
+              onError={() =>
+                setPlaybackError('这段录音暂时无法播放，请重新录一次。')
+              }
             />
+            <button
+              type="button"
+              className="button button--outline button--small record-play-button"
+              onClick={() => void toggleRecordedPlayback()}
+            >
+              {recordingPlaying ? (
+                <Pause size={15} strokeWidth={2.3} aria-hidden="true" />
+              ) : (
+                <Play size={15} strokeWidth={2.3} aria-hidden="true" />
+              )}
+              {recordingPlaying ? '暂停回放' : '播放我的录音'}
+            </button>
+            {quietRecording && (
+              <p className="record-level-warning" role="status">
+                这段录音几乎没有声音。请检查下方「麦克风」是否选对，换一个麦克风再录一次。
+              </p>
+            )}
+            {playbackError && (
+              <p className="record-level-warning" role="alert">
+                {playbackError}
+              </p>
+            )}
             <p className="recording-compare">
-              再听一遍示范，找找哪里可以更像一点。
+              回放时听清自己的声音，再和示范对比一下。
             </p>
           </>
         ) : (
@@ -184,7 +357,7 @@ export function RecordingPanel({
             if (isRecording) {
               stop();
             } else {
-              void start();
+              void start(selectedDeviceId === 'default' ? undefined : selectedDeviceId);
             }
           }}
           disabled={isRequesting}
@@ -203,6 +376,32 @@ export function RecordingPanel({
         </button>
         <span className="mic-caption">{caption}</span>
       </div>
+
+      {devices.length > 0 && (
+        <div className="mic-device-box">
+          <label className="mic-device-picker">
+            <span>麦克风</span>
+            <select
+              value={selectedDeviceId}
+              onChange={(event) => chooseDevice(event.target.value)}
+              disabled={isRecording || isRequesting}
+              aria-label="选择录音麦克风"
+            >
+              <option value="default">系统默认</option>
+              {devices.map((device) => (
+                <option key={device.deviceId} value={device.deviceId}>
+                  {device.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="mic-device-hint">
+            {activeDeviceLabel
+              ? `这段录音使用：${cleanMicLabel(activeDeviceLabel)}`
+              : '回放没声音？先确认这里选的是你正在说话的麦克风。'}
+          </p>
+        </div>
+      )}
 
       <p className="record-card__foot">
         <Lock size={14} strokeWidth={2.2} aria-hidden="true" />

@@ -42,6 +42,9 @@ function describeMicrophoneError(error: unknown): string {
   if (name === 'NotReadableError' || name === 'TrackStartError') {
     return '麦克风正被其他程序占用，关掉占用它的程序后再试。';
   }
+  if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') {
+    return '选中的麦克风现在不可用，请换一个麦克风，或改回「系统默认」后再试。';
+  }
   return '没能打开麦克风，请检查权限后再试一次。';
 }
 
@@ -57,6 +60,7 @@ export function useRecorder({
   const [elapsedMs, setElapsedMs] = useState(0);
   const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [activeDeviceLabel, setActiveDeviceLabel] = useState<string | null>(null);
 
   const onRecordedRef = useRef(onRecorded);
   onRecordedRef.current = onRecorded;
@@ -93,6 +97,7 @@ export function useRecorder({
     setRecordingUrl(null);
     setElapsedMs(0);
     setError(null);
+    setActiveDeviceLabel(null);
     setStatus('idle');
   }, [revokeRecording]);
 
@@ -107,7 +112,7 @@ export function useRecorder({
     }
   }, []);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (deviceId?: string) => {
     if (statusRef.current === 'requesting' || statusRef.current === 'recording') {
       return;
     }
@@ -141,12 +146,18 @@ export function useRecorder({
     setRecordingUrl(null);
     setElapsedMs(0);
     setError(null);
+    setActiveDeviceLabel(null);
     setStatus('requesting');
 
     let stream: MediaStream;
     try {
+      const audio: MediaTrackConstraints = {
+        echoCancellation: true,
+        noiseSuppression: true,
+      };
+      if (deviceId) audio.deviceId = { exact: deviceId };
       stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
+        audio,
       });
     } catch (caught) {
       if (sessionId !== sessionRef.current || !mountedRef.current) return;
@@ -159,6 +170,7 @@ export function useRecorder({
       stream.getTracks().forEach((track) => track.stop());
       return;
     }
+    setActiveDeviceLabel(stream.getAudioTracks()[0]?.label || null);
 
     try {
       const mimeType = getMimeType();
@@ -261,6 +273,7 @@ export function useRecorder({
     elapsedMs,
     recordingUrl,
     error,
+    activeDeviceLabel,
     start,
     stop,
     clear,

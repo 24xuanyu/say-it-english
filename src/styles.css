@@ -2367,6 +2367,7 @@ button:disabled {
   margin: 18px;
   padding: 25px;
   overflow: hidden;
+  overflow: clip;
   border-radius: 25px;
   background: #f4eee3;
 }
@@ -2569,6 +2570,26 @@ button:disabled {
   accent-color: var(--ink);
 }
 
+.record-play-button {
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0.5rem 0.85rem;
+  background: #fffdf8;
+  font-size: 0.76rem;
+}
+
+.record-level-warning {
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px 11px;
+  color: #843b28;
+  border-radius: 10px;
+  background: #fbe7de;
+  font-size: 0.72rem;
+  line-height: 1.68;
+  text-align: left;
+}
+
 .recording-compare {
   width: 100%;
   margin-top: 8px;
@@ -2667,6 +2688,54 @@ button:disabled {
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.5;
+}
+
+.mic-device-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.mic-device-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 680;
+  line-height: 1.5;
+}
+
+.mic-device-picker > span {
+  flex: none;
+}
+
+.mic-device-picker select {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 24px 0 9px;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid #d5cab8;
+  border-radius: 10px;
+  background: #fffaf1;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mic-device-picker select:disabled {
+  opacity: 0.56;
+}
+
+.mic-device-hint {
+  color: #786b59;
+  font-size: 0.66rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .record-card__foot {
@@ -5238,6 +5307,23 @@ button:disabled {
 
   .answer-keywords li {
     font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .mic-device-picker {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mic-device-picker select {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .record-play-button {
+    min-height: 42px;
   }
 }
 
