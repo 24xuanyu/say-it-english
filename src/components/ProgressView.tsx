@@ -7,6 +7,7 @@ import {
   Check,
   Flame,
   Lock,
+  MessageCircle,
   Mic,
   RotateCcw,
   ShieldCheck,
@@ -14,7 +15,13 @@ import {
   Trash2,
   TrendingUp,
 } from 'lucide-react';
-import { totalPhrases, units } from '../data/curriculum';
+import {
+  getLevel,
+  getUnitsForLevel,
+  levels,
+  totalPhrases,
+  units,
+} from '../data/curriculum';
 import {
   getCompletedUnitCount,
   getDueUnits,
@@ -26,11 +33,14 @@ import {
 } from '../lib/progress';
 import { formatDueLabel, formatDuration, weekdayShort } from '../lib/format';
 import type { SessionMode } from '../types';
+import { LevelTabs } from './LevelTabs';
 import { SiteFooter } from './SiteFooter';
 
 interface ProgressViewProps {
   progress: Progress;
   now: Date;
+  selectedLevelId: string;
+  onSelectLevel: (levelId: string) => void;
   onStartUnit: (unitId: string, mode: SessionMode) => void;
   onReset: () => void;
 }
@@ -49,6 +59,11 @@ interface ResetDialogProps {
   onClose: () => void;
   onConfirm: () => void;
 }
+
+const examLevelIds = new Set(
+  levels.filter((level) => level.exam).map((level) => level.id),
+);
+const examUnits = units.filter((unit) => examLevelIds.has(unit.levelId));
 
 function ResetDialog({ open, onClose, onConfirm }: ResetDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -110,6 +125,8 @@ function ResetDialog({ open, onClose, onConfirm }: ResetDialogProps) {
 export function ProgressView({
   progress,
   now,
+  selectedLevelId,
+  onSelectLevel,
   onStartUnit,
   onReset,
 }: ProgressViewProps) {
@@ -121,6 +138,14 @@ export function ProgressView({
   const dueCount = getDueUnits(progress, units, now).length;
   const recentDays = getRecentDays(progress.activityDays, now, 7);
   const activeThisWeek = recentDays.filter((day) => day.active).length;
+  const selectedLevel = getLevel(selectedLevelId) ?? levels[0];
+  const levelUnits = getUnitsForLevel(selectedLevel.id);
+  const completedInLevel = levelUnits.filter(
+    (unit) => progress.completedUnits[unit.id],
+  ).length;
+  const examCompletedCount = examUnits.filter(
+    (unit) => progress.completedUnits[unit.id],
+  ).length;
 
   useEffect(() => {
     if (!resetNotice) return;
@@ -146,19 +171,19 @@ export function ProgressView({
       tone: 'yellow',
     },
     {
-      id: 'one-lesson',
-      title: '学完一课',
-      description: '完成任意 1 课',
-      icon: BookOpen,
-      unlocked: completedCount >= 1,
+      id: 'interview-start',
+      title: '复试起步',
+      description: '完成任意 1 个复试课程',
+      icon: MessageCircle,
+      unlocked: examCompletedCount >= 1,
       tone: 'green',
     },
     {
-      id: 'all-lessons',
-      title: '六课通关',
-      description: '完成全部 6 课',
+      id: 'interview-finish',
+      title: '复试通关',
+      description: `完成全部 ${examUnits.length} 个复试课程`,
       icon: Award,
-      unlocked: completedCount >= units.length,
+      unlocked: examCompletedCount >= examUnits.length,
       tone: 'blue',
     },
   ];
@@ -334,8 +359,8 @@ export function ProgressView({
         <section className="panel units-panel" aria-labelledby="units-title">
           <div className="panel__head panel__head--wrap">
             <div>
-              <p className="eyebrow">课程进度</p>
-              <h2 id="units-title">六课，慢慢说下来</h2>
+              <p className="eyebrow">等级课程进度</p>
+              <h2 id="units-title">按等级，一级一级往上走</h2>
             </div>
             <p className="panel__aside">
               完成一课后，会在 1、3、7、14、30 天后提醒复习。
@@ -343,8 +368,25 @@ export function ProgressView({
               重练一次也算复习，间隔会往后延。
             </p>
           </div>
+          <LevelTabs
+            selectedLevelId={selectedLevel.id}
+            onSelect={onSelectLevel}
+            progress={progress}
+            now={now}
+          />
+          <div className="progress-level-summary">
+            <p>
+              <strong>
+                {selectedLevel.code} · {selectedLevel.name}
+              </strong>
+              <span>{selectedLevel.tagline}</span>
+            </p>
+            <span>
+              已完成 {completedInLevel} / {levelUnits.length} 课
+            </span>
+          </div>
           <ol className="progress-unit-list">
-            {units.map((unit) => {
+            {levelUnits.map((unit) => {
               const record = progress.completedUnits[unit.id];
               const completed = Boolean(record);
               const due = isUnitDue(record, now);

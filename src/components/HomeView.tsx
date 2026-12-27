@@ -10,7 +10,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  getCompletedUnitCount,
   getDueUnits,
   getLearnedPhraseCount,
   getStreak,
@@ -20,14 +19,24 @@ import {
 } from '../lib/progress';
 import { phraseAudioUrl } from '../lib/audio';
 import { formatChineseDate, getGreeting } from '../lib/format';
-import { totalPhrases, units } from '../data/curriculum';
+import {
+  getLevel,
+  getLevelForUnit,
+  getUnitsForLevel,
+  levels,
+  totalPhrases,
+  units,
+} from '../data/curriculum';
 import type { SessionMode } from '../types';
 import { AudioButtons } from './AudioButtons';
+import { LevelTabs } from './LevelTabs';
 import { SiteFooter } from './SiteFooter';
 
 interface HomeViewProps {
   progress: Progress;
   now: Date;
+  selectedLevelId: string;
+  onSelectLevel: (levelId: string) => void;
   onStartUnit: (unitId: string, mode: SessionMode) => void;
   onOpenKit: () => void;
 }
@@ -58,28 +67,42 @@ const UNIT_ACCENTS = ['orange', 'green', 'blue', 'yellow', 'rose', 'violet'] as 
 export function HomeView({
   progress,
   now,
+  selectedLevelId,
+  onSelectLevel,
   onStartUnit,
   onOpenKit,
 }: HomeViewProps) {
+  const selectedLevel = getLevel(selectedLevelId) ?? levels[0];
+  const levelUnits = getUnitsForLevel(selectedLevel.id);
   const dueUnits = getDueUnits(progress, units, now);
-  const nextIncomplete = units.find((unit) => !progress.completedUnits[unit.id]);
-  const completedCount = getCompletedUnitCount(progress);
-  const primaryUnit = dueUnits[0] ?? nextIncomplete ?? units[0];
+  const dueInLevel = dueUnits.filter((unit) => unit.levelId === selectedLevel.id);
+  const nextIncomplete = levelUnits.find((unit) => !progress.completedUnits[unit.id]);
+  const completedInLevel = levelUnits.filter(
+    (unit) => progress.completedUnits[unit.id],
+  ).length;
+  const primaryUnit = dueInLevel[0] ?? nextIncomplete ?? levelUnits[0];
   const primaryMode: SessionMode =
-    dueUnits.length > 0 || progress.completedUnits[primaryUnit.id] ? 'review' : 'lesson';
+    dueInLevel.length > 0 || progress.completedUnits[primaryUnit.id] ? 'review' : 'lesson';
   const primaryLabel =
-    dueUnits.length > 0
+    dueInLevel.length > 0
       ? `复习第 ${primaryUnit.number} 课`
       : nextIncomplete
-        ? completedCount === 0
+        ? completedInLevel === 0
           ? '开始今天 10 分钟'
           : `继续第 ${primaryUnit.number} 课`
         : `再练第 ${primaryUnit.number} 课`;
+  const dueLevel = dueUnits[0] ? getLevelForUnit(dueUnits[0]) : undefined;
 
   const streak = getStreak(progress.activityDays, now);
   const learned = getLearnedPhraseCount(progress, units);
   const todayCount = getTodayRecordingCount(progress, now);
   const todayPhrase = primaryUnit.phrases[0];
+  const todayPhraseSize =
+    todayPhrase.text.length >= 56
+      ? 'is-long'
+      : todayPhrase.text.length >= 38
+        ? 'is-medium'
+        : '';
 
   return (
     <>
@@ -98,8 +121,16 @@ export function HomeView({
               <span className="hero__title-accent">先开口。</span>
             </h1>
             <p className="hero__lead">
-              英语不是背会了才敢说。每天 10 分钟，听一句、跟一句、录一句，
-              把第一句话说得更自然一点。
+              从四级基础到考研复试：先练自我介绍、读研动机和研究计划，再练观点题和追问。
+              每天 10 分钟，听一句、跟一句、录一句。
+            </p>
+            <p className="hero__level">
+              <span className="hero__level-label">当前等级</span>
+              <strong>
+                <span className="hero__level-code">{selectedLevel.code}</span>
+                {selectedLevel.name}
+              </strong>
+              <span className="hero__level-tagline">{selectedLevel.tagline}</span>
             </p>
             <div className="hero__actions">
               <button
@@ -162,13 +193,17 @@ export function HomeView({
                   <Sparkles size={15} strokeWidth={2.2} aria-hidden="true" />
                   今日开口句
                 </span>
-                <span className="today-card__day">01</span>
+                <span className="today-card__day">
+                  {selectedLevel.code} · {primaryUnit.number}
+                </span>
               </header>
               <div className="today-card__sentence">
                 <span className="today-card__quote" aria-hidden="true">
                   “
                 </span>
-                <p lang="en">{todayPhrase.text}</p>
+                <p lang="en" className={todayPhraseSize}>
+                  {todayPhrase.text}
+                </p>
               </div>
               <p className="today-card__meaning">{todayPhrase.meaning}</p>
               <AudioButtons
@@ -204,7 +239,8 @@ export function HomeView({
               <span className="eyebrow">该复习了</span>
               <h2 id="review-title">趁热再开口，记忆才留得住。</h2>
               <p>
-                第 {dueUnits[0].number} 课《{dueUnits[0].title}》已到复习时间
+                {dueLevel?.code} {dueLevel?.name} · 第 {dueUnits[0].number} 课《
+                {dueUnits[0].title}》已到复习时间
                 {dueUnits.length > 1 ? `，还有 ${dueUnits.length - 1} 课也在等你。` : '。'}
               </p>
             </div>
@@ -223,17 +259,41 @@ export function HomeView({
           <div className="section-heading">
             <div>
               <p className="eyebrow">学习路径</p>
-              <h2 id="path-title">从哪一课开始？</h2>
+              <h2 id="path-title">从四级基础，练到复试开口</h2>
             </div>
             <p className="section-heading__aside">
-              6 个生活小场景，24 句就能用。
+              {levels.length} 个等级 · {units.length} 个场景 · {totalPhrases} 句
               <br />
-              不用按顺序，想聊什么就练什么。
+              目标复试可从 L3 开始；长句总卡住，就到 L2 补句型。
             </p>
           </div>
 
+          <LevelTabs
+            selectedLevelId={selectedLevel.id}
+            onSelect={onSelectLevel}
+            progress={progress}
+            now={now}
+          />
+
+          <div className={`level-intro level-intro--${selectedLevel.id}`}>
+            <div className="level-intro__main">
+              <p className="eyebrow">
+                当前等级 · {selectedLevel.code}
+              </p>
+              <h3>
+                {selectedLevel.name}
+                <span>{selectedLevel.tagline}</span>
+              </h3>
+              <p>{selectedLevel.description}</p>
+            </div>
+            <div className="level-intro__outcome">
+              <span className="level-intro__outcome-label">这一等级的目标</span>
+              <p>{selectedLevel.outcome}</p>
+            </div>
+          </div>
+
           <div className="unit-grid">
-            {units.map((unit, index) => {
+            {levelUnits.map((unit, index) => {
               const record = progress.completedUnits[unit.id];
               const completed = Boolean(record);
               const due = isUnitDue(record, now);
@@ -244,7 +304,7 @@ export function HomeView({
                   ? '已学完'
                   : recommended
                     ? '推荐从这里开始'
-                    : '生活场景';
+                    : '待开始';
               const actionLabel = due
                 ? '去复习'
                 : completed

@@ -19,10 +19,22 @@ export interface Challenge {
   steps: string[];
   sample: string;
   sampleTranslation: string;
+  adapt?: string;
+}
+
+export interface Level {
+  id: string;
+  code: string;
+  name: string;
+  tagline: string;
+  description: string;
+  outcome: string;
+  exam?: boolean;
 }
 
 export interface Unit {
   id: string;
+  levelId: string;
   number: string;
   title: string;
   englishTitle: string;
@@ -35,6 +47,7 @@ export interface Curriculum {
   version: number;
   voice: string;
   title: string;
+  levels: Level[];
   units: Unit[];
   firstAid: FirstAidPhrase[];
 }

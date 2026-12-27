@@ -36,6 +36,7 @@ async function completeWithRecordings(page: Page): Promise<void> {
   await expect(page.locator('.sample-card')).toHaveCount(0);
   await recordCurrentStep(page);
   await expect(page.locator('.sample-card')).toBeVisible();
+  await expect(page.locator('.sample-card__adapt')).toBeVisible();
   await page.getByRole('button', { name: '完成本课', exact: true }).click();
 }
 
@@ -45,7 +46,9 @@ test('visitors can open the emergency kit and close it with Escape', async ({ pa
 
   await expect(page).toHaveTitle(/开口说 · Say It/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('先开口');
-  await expect(page.locator('.unit-card')).toHaveCount(6);
+  await expect(page.locator('.level-tab')).toHaveCount(4);
+  await expect(page.locator('.level-tab.is-active')).toContainText('复试核心');
+  await expect(page.locator('.unit-card')).toHaveCount(4);
   await expect(page.getByRole('button', { name: /开始今天 10 分钟/ })).toBeVisible();
 
   await page.locator('.site-header .kit-button').click();
@@ -60,6 +63,40 @@ test('visitors can open the emergency kit and close it with Escape', async ({ pa
   expect(errors).toEqual([]);
 });
 
+test('learners can switch between the four levels and the choice is remembered', async ({
+  page,
+}) => {
+  const errors = watchRuntimeErrors(page);
+  await clearSavedProgress(page);
+
+  await expect(page.locator('.level-tab')).toHaveCount(4);
+  await expect(page.locator('.level-tab.is-active')).toContainText('复试核心');
+  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('复试自我介绍');
+  await expect(page.locator('.hero__level')).toContainText('L3');
+
+  await page.locator('.level-tab').filter({ hasText: '复试冲刺' }).click();
+  await expect(page.locator('.level-tab.is-active')).toContainText('复试冲刺');
+  await expect(page.locator('.unit-card')).toHaveCount(4);
+  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('观点题：两面来看');
+  await expect(page.locator('.hero__level')).toContainText('L4');
+
+  await page.reload();
+  await expect(page.locator('.level-tab.is-active')).toContainText('复试冲刺');
+  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('观点题：两面来看');
+
+  await page.locator('.level-tab').filter({ hasText: '基础开口' }).click();
+  await expect(page.locator('.unit-card')).toHaveCount(6);
+  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('第一次见面');
+  await expect(page.locator('.hero__level')).toContainText('L1');
+
+  await page.getByRole('button', { name: '我的进步', exact: true }).click();
+  await expect(page.locator('.progress-level-summary')).toContainText('L1 · 基础开口');
+  await expect(page.locator('.progress-unit')).toHaveCount(6);
+  await page.locator('.progress-unit').first().getByRole('button', { name: /开始练习/ }).click();
+  await expect(page.getByRole('heading', { name: '第一次见面', level: 1 })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('a beginner can listen, record every sentence, finish a lesson, and keep progress', async ({
   page,
   baseURL,
@@ -70,9 +107,14 @@ test('a beginner can listen, record every sentence, finish a lesson, and keep pr
   await clearSavedProgress(page);
 
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
-  await expect(page).toHaveTitle(/第一次见面 · 开口说/);
-  await expect(page.getByRole('heading', { name: '第一次见面', level: 1 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: "Hi! I'm Lina.", level: 2 })).toBeVisible();
+  await expect(page).toHaveTitle(/复试自我介绍 · 开口说/);
+  await expect(page.getByRole('heading', { name: '复试自我介绍', level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: "Good morning, professors. I'm glad to be here for this interview.",
+      level: 2,
+    }),
+  ).toBeVisible();
 
   // Bundled audio plays in the page and toggles its pressed state.
   const normalAudio = page.getByRole('button', { name: /正常示范/ });
@@ -89,7 +131,7 @@ test('a beginner can listen, record every sentence, finish a lesson, and keep pr
 
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), STORAGE_KEY);
   expect(saved.recordingCount).toBe(5);
-  expect(saved.completedUnits.hello.reviews).toBe(0);
+  expect(saved.completedUnits['interview-intro'].reviews).toBe(0);
   expect(saved.activityDays).toHaveLength(1);
 
   await page.getByRole('button', { name: '回到今天', exact: true }).click();
@@ -108,10 +150,10 @@ test('a beginner can listen, record every sentence, finish a lesson, and keep pr
   await page.getByRole('button', { name: '我的进步', exact: true }).click();
   await expect(page.getByRole('heading', { name: /每一次开口/ })).toBeVisible();
   await expect(
-    page.locator('.badge-card').filter({ hasText: '学完一课' }),
+    page.locator('.badge-card').filter({ hasText: '复试起步' }),
   ).toHaveClass(/is-unlocked/);
   await expect(
-    page.locator('.badge-card').filter({ hasText: '坚持三天' }),
+    page.locator('.badge-card').filter({ hasText: '复试通关' }),
   ).toHaveClass(/is-locked/);
 
   const externalRequests = requests.filter(
@@ -143,7 +185,7 @@ test('due reviews advance the review date, and resetting progress requires confi
       JSON.stringify({
         version: 1,
         completedUnits: {
-          hello: {
+          'interview-intro': {
             completedAt: iso(-3),
             lastPracticedAt: iso(-3),
             nextReviewAt: yesterday,
@@ -164,7 +206,7 @@ test('due reviews advance the review date, and resetting progress requires confi
   await expect(page.getByRole('button', { name: /复习第 01 课/ }).first()).toBeVisible();
   await page.locator('.review-banner').getByRole('button').click();
 
-  await expect(page.locator('.practice-progress__meta')).toContainText('复习 · 第一次见面');
+  await expect(page.locator('.practice-progress__meta')).toContainText('复习 · L3 复试核心');
   await expect(page.locator('.practice-progress__meta')).toContainText('短句 1 / 4');
 
   await completeWithRecordings(page);
@@ -172,8 +214,8 @@ test('due reviews advance the review date, and resetting progress requires confi
   await page.getByRole('button', { name: '看看我的进步', exact: true }).click();
 
   const reviewed = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), STORAGE_KEY);
-  expect(reviewed.completedUnits.hello.reviews).toBe(1);
-  expect(new Date(reviewed.completedUnits.hello.nextReviewAt).getTime()).toBeGreaterThan(Date.now());
+  expect(reviewed.completedUnits['interview-intro'].reviews).toBe(1);
+  expect(new Date(reviewed.completedUnits['interview-intro'].nextReviewAt).getTime()).toBeGreaterThan(Date.now());
   const firstUnit = page.locator('.progress-unit').first();
   await expect(firstUnit).toHaveClass(/is-done/);
   await expect(firstUnit.locator('.progress-unit__review')).toContainText('下次复习：');
@@ -215,7 +257,12 @@ test('on a phone, learners can skip without a microphone and still keep the less
   await noOverflow();
 
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
-  await expect(page.getByRole('heading', { name: "Hi! I'm Lina.", level: 2 })).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: "Good morning, professors. I'm glad to be here for this interview.",
+      level: 2,
+    }),
+  ).toBeVisible();
   await noOverflow();
 
   for (let index = 0; index < 4; index += 1) {
@@ -235,7 +282,7 @@ test('on a phone, learners can skip without a microphone and still keep the less
   await noOverflow();
 
   await page.getByRole('button', { name: '我的进步', exact: true }).click();
-  await expect(page.locator('.badge-card').filter({ hasText: '学完一课' })).toHaveClass(/is-unlocked/);
+  await expect(page.locator('.badge-card').filter({ hasText: '复试起步' })).toHaveClass(/is-unlocked/);
   await expect(page.locator('.badge-card').filter({ hasText: '第一声' })).toHaveClass(/is-locked/);
   await noOverflow();
   expect(errors).toEqual([]);

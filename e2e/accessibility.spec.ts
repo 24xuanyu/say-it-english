@@ -20,7 +20,12 @@ test('home and emergency kit have no detectable WCAG A/AA violations', async ({ 
 
 test('the practice screen has no detectable WCAG A/AA violations', async ({ page }) => {
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
-  await expect(page.getByRole('heading', { name: "Hi! I'm Lina.", level: 2 })).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: "Good morning, professors. I'm glad to be here for this interview.",
+      level: 2,
+    }),
+  ).toBeVisible();
   const practice = await new AxeBuilder({ page }).analyze();
   expect(practice.violations).toEqual([]);
 });

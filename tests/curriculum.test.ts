@@ -1,21 +1,48 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { curriculum, firstAid, totalPhrases, units } from '../src/data/curriculum';
+import {
+  DEFAULT_LEVEL_ID,
+  curriculum,
+  firstAid,
+  getLevel,
+  getUnitsForLevel,
+  levels,
+  totalPhrases,
+  units,
+} from '../src/data/curriculum';
 
 describe('curriculum content', () => {
-  it('contains six progressive units with four phrases each', () => {
-    expect(units).toHaveLength(6);
-    expect(totalPhrases).toBe(24);
+  it('contains four progressive levels with four phrases per unit', () => {
+    expect(levels).toHaveLength(4);
+    expect(units).toHaveLength(18);
+    expect(totalPhrases).toBe(72);
     expect(firstAid).toHaveLength(4);
-    expect(units.map((unit) => unit.number)).toEqual([
-      '01',
-      '02',
-      '03',
-      '04',
-      '05',
-      '06',
+    expect(levels.map((level) => level.code)).toEqual(['L1', 'L2', 'L3', 'L4']);
+    expect(levels.map((level) => level.name)).toEqual([
+      '基础开口',
+      '四级进阶',
+      '复试核心',
+      '复试冲刺',
     ]);
+    expect(levels.filter((level) => level.exam).map((level) => level.id)).toEqual([
+      'interview-core',
+      'interview-sprint',
+    ]);
+    expect(DEFAULT_LEVEL_ID).toBe('interview-core');
+    expect(getLevel(DEFAULT_LEVEL_ID)?.name).toBe('复试核心');
+
+    expect(levels.map((level) => getUnitsForLevel(level.id).length)).toEqual([
+      6, 4, 4, 4,
+    ]);
+    for (const level of levels) {
+      const levelUnits = getUnitsForLevel(level.id);
+      expect(levelUnits.map((unit) => unit.number)).toEqual(
+        Array.from({ length: levelUnits.length }, (_, index) =>
+          String(index + 1).padStart(2, '0'),
+        ),
+      );
+    }
 
     const allIds = [
       ...units.flatMap((unit) => unit.phrases.map((phrase) => phrase.id)),
@@ -31,6 +58,10 @@ describe('curriculum content', () => {
       expect(unit.challenge.steps.length).toBeGreaterThan(1);
       expect(unit.challenge.sample.length).toBeGreaterThan(10);
       expect(unit.challenge.sampleTranslation.length).toBeGreaterThan(8);
+      expect(unit.levelId).toBeTruthy();
+      if (unit.levelId !== 'foundation') {
+        expect(unit.challenge.adapt?.length ?? 0).toBeGreaterThan(8);
+      }
       for (const phrase of unit.phrases) {
         expect(phrase.text.length).toBeGreaterThan(2);
         expect(phrase.chunks.join(' ')).toBe(phrase.text);
@@ -69,7 +100,7 @@ describe('bundled pronunciation audio', () => {
   ];
 
   it('ships both speeds for every phrase and challenge sample', () => {
-    expect(requiredFiles).toHaveLength(68);
+    expect(requiredFiles).toHaveLength(188);
     for (const file of requiredFiles) {
       const fullPath = resolve(audioDir, file);
       expect(existsSync(fullPath), `missing ${file}`).toBe(true);

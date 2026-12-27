@@ -1,10 +1,47 @@
 {
-  "version": 1,
+  "version": 2,
   "voice": "en-US-JennyNeural",
   "title": "开口说",
+  "levels": [
+    {
+      "id": "foundation",
+      "code": "L1",
+      "name": "基础开口",
+      "tagline": "先把第一句说出口",
+      "description": "从问好、点单、问路等日常短句开始，熟悉开口的感觉。",
+      "outcome": "能用简单句完成问好、点单、问路等日常交流。"
+    },
+    {
+      "id": "intermediate",
+      "code": "L2",
+      "name": "四级进阶",
+      "tagline": "把一句话展开成三四句",
+      "description": "练描述、讲故事、说理由和解释选择，补上从四级基础到复试表达之间的台阶。",
+      "outcome": "能用 3–4 句描述人、地方和经历，并说出自己的理由和简单观点。"
+    },
+    {
+      "id": "interview-core",
+      "code": "L3",
+      "name": "复试核心",
+      "tagline": "把复试必答题说完整",
+      "description": "自我介绍、读研动机、研究兴趣和读研规划——先把复试最常问的四类问题练熟。",
+      "outcome": "能完成 60–90 秒自我介绍，并回答「为什么读研、为什么选这里、想研究什么、有什么规划」。",
+      "exam": true
+    },
+    {
+      "id": "interview-sprint",
+      "code": "L4",
+      "name": "复试冲刺",
+      "tagline": "接住观点题和追问",
+      "description": "练观点题、材料复述、没听清时的应对，以及关于个人特质的追问。",
+      "outcome": "遇到没准备的问题，也能先稳住、再开口，用清楚的逻辑说出自己的看法。",
+      "exam": true
+    }
+  ],
   "units": [
     {
       "id": "hello",
+      "levelId": "foundation",
       "number": "01",
       "title": "第一次见面",
       "englishTitle": "Nice to meet you",
@@ -13,7 +50,10 @@
         {
           "id": "hello-1",
           "text": "Hi! I'm Lina.",
-          "chunks": ["Hi!", "I'm Lina."],
+          "chunks": [
+            "Hi!",
+            "I'm Lina."
+          ],
           "meaning": "嗨！我叫莉娜。",
           "phonetic": "/haɪ aɪm ˈliːnə/",
           "tip": "I'm 读作一个音 /aɪm/，不要拆成 I am 两个词。把 Lina 换成你的名字试试。"
@@ -21,7 +61,10 @@
         {
           "id": "hello-2",
           "text": "Nice to meet you.",
-          "chunks": ["Nice to", "meet you."],
+          "chunks": [
+            "Nice to",
+            "meet you."
+          ],
           "meaning": "很高兴认识你。",
           "phonetic": "/naɪs tə miːt juː/",
           "tip": "to 弱读成 /tə/；meet you 连在一起，听起来像 /ˈmiːtʃuː/。"
@@ -29,7 +72,10 @@
         {
           "id": "hello-3",
           "text": "I'm from China.",
-          "chunks": ["I'm from", "China."],
+          "chunks": [
+            "I'm from",
+            "China."
+          ],
           "meaning": "我来自中国。",
           "phonetic": "/aɪm frəm ˈtʃaɪnə/",
           "tip": "from 弱读成 /frəm/；China 重音在前面：CHI-na。"
@@ -37,7 +83,10 @@
         {
           "id": "hello-4",
           "text": "I'm a student.",
-          "chunks": ["I'm a", "student."],
+          "chunks": [
+            "I'm a",
+            "student."
+          ],
           "meaning": "我是一名学生。",
           "phonetic": "/aɪm ə ˈstuːdənt/",
           "tip": "a 弱读成 /ə/，轻轻带过；student 重音在 STU。不是学生的话，也可以把 student 换成你的身份。"
@@ -45,13 +94,18 @@
       ],
       "challenge": {
         "prompt": "第一次见到新同学。用 3–4 句话介绍自己：问好、名字、来自哪里、做什么。",
-        "steps": ["先问好，说出你的名字", "介绍你来自哪里", "说说你的身份，最后说 Nice to meet you"],
+        "steps": [
+          "先问好，说出你的名字",
+          "介绍你来自哪里",
+          "说说你的身份，最后说 Nice to meet you"
+        ],
         "sample": "Hi! I'm Lina. I'm from China. I'm a student. Nice to meet you.",
         "sampleTranslation": "嗨！我叫莉娜。我来自中国。我是一名学生。很高兴认识你。"
       }
     },
     {
       "id": "smalltalk",
+      "levelId": "foundation",
       "number": "02",
       "title": "见面聊两句",
       "englishTitle": "How are you?",
@@ -60,7 +114,10 @@
         {
           "id": "smalltalk-1",
           "text": "How are you?",
-          "chunks": ["How are", "you?"],
+          "chunks": [
+            "How are",
+            "you?"
+          ],
           "meaning": "你好吗？",
           "phonetic": "/haʊ ɑːr juː/",
           "tip": "How are 连起来读成 /haʊər/；句尾轻轻上扬。"
@@ -68,7 +125,11 @@
         {
           "id": "smalltalk-2",
           "text": "I'm good, thanks. And you?",
-          "chunks": ["I'm good,", "thanks.", "And you?"],
+          "chunks": [
+            "I'm good,",
+            "thanks.",
+            "And you?"
+          ],
           "meaning": "我很好，谢谢。你呢？",
           "phonetic": "/aɪm ɡʊd θæŋks ænd juː/",
           "tip": "thanks 的 th 要把舌尖轻放在上下齿之间；And you 连起来更自然。"
@@ -76,7 +137,10 @@
         {
           "id": "smalltalk-3",
           "text": "What's your name?",
-          "chunks": ["What's your", "name?"],
+          "chunks": [
+            "What's your",
+            "name?"
+          ],
           "meaning": "你叫什么名字？",
           "phonetic": "/wʌts jʊr neɪm/",
           "tip": "What's your 连起来读顺；name 的 /m/ 要闭住嘴唇。"
@@ -84,7 +148,10 @@
         {
           "id": "smalltalk-4",
           "text": "What do you do?",
-          "chunks": ["What do", "you do?"],
+          "chunks": [
+            "What do",
+            "you do?"
+          ],
           "meaning": "你做什么工作？",
           "phonetic": "/wʌt duː juː duː/",
           "tip": "两个 do 都读清楚，重音落在最后的 do。可以回答：I'm a student."
@@ -92,13 +159,18 @@
       ],
       "challenge": {
         "prompt": "在英语角遇到一位新朋友。先问好，再问对方的名字和职业。",
-        "steps": ["用 How are you? 开场", "问对方的名字", "问对方做什么工作，然后停一下，让对方回答"],
+        "steps": [
+          "用 How are you? 开场",
+          "问对方的名字",
+          "问对方做什么工作，然后停一下，让对方回答"
+        ],
         "sample": "Hi! How are you? What's your name? What do you do? Nice to meet you.",
         "sampleTranslation": "嗨！你好吗？你叫什么名字？你做什么工作？很高兴认识你。"
       }
     },
     {
       "id": "cafe",
+      "levelId": "foundation",
       "number": "03",
       "title": "在咖啡馆点单",
       "englishTitle": "One latte, please",
@@ -107,7 +179,11 @@
         {
           "id": "cafe-1",
           "text": "Can I have a coffee, please?",
-          "chunks": ["Can I have", "a coffee,", "please?"],
+          "chunks": [
+            "Can I have",
+            "a coffee,",
+            "please?"
+          ],
           "meaning": "请给我一杯咖啡。",
           "phonetic": "/kæn aɪ hæv ə ˈkɔːfi pliːz/",
           "tip": "Can I 连起来读顺；把 please 放在句尾，语气会更礼貌。"
@@ -115,7 +191,11 @@
         {
           "id": "cafe-2",
           "text": "I'd like a small latte.",
-          "chunks": ["I'd like", "a small", "latte."],
+          "chunks": [
+            "I'd like",
+            "a small",
+            "latte."
+          ],
           "meaning": "我想要一杯小杯拿铁。",
           "phonetic": "/aɪd laɪk ə smɔːl ˈlɑːteɪ/",
           "tip": "I'd like 比 I want 更礼貌；latte 重音在前面，读 /ˈlɑːteɪ/。"
@@ -123,7 +203,10 @@
         {
           "id": "cafe-3",
           "text": "For here, please.",
-          "chunks": ["For here,", "please."],
+          "chunks": [
+            "For here,",
+            "please."
+          ],
           "meaning": "在这里喝。",
           "phonetic": "/fɔːr hɪr pliːz/",
           "tip": "here 结尾的 /r/ 在美式发音里要读出来。如果想带走，就说 To go, please."
@@ -131,7 +214,10 @@
         {
           "id": "cafe-4",
           "text": "Can I get it to go?",
-          "chunks": ["Can I get it", "to go?"],
+          "chunks": [
+            "Can I get it",
+            "to go?"
+          ],
           "meaning": "可以打包带走吗？",
           "phonetic": "/kæn aɪ ɡet ɪt tə ɡoʊ/",
           "tip": "get it 连读成 /ˈɡetɪt/；to go 在这里是「带走」，不是「去」。"
@@ -139,13 +225,18 @@
       ],
       "challenge": {
         "prompt": "你走进一家咖啡馆，想点一杯小杯拿铁，今天就坐在店里喝。",
-        "steps": ["先和店员打招呼", "说清楚要小杯拿铁", "告诉店员在这里喝"],
+        "steps": [
+          "先和店员打招呼",
+          "说清楚要小杯拿铁",
+          "告诉店员在这里喝"
+        ],
         "sample": "Hi! I'd like a small latte, please. For here, please.",
         "sampleTranslation": "嗨！我想要一杯小杯拿铁。在这里喝，谢谢。"
       }
     },
     {
       "id": "directions",
+      "levelId": "foundation",
       "number": "04",
       "title": "问路不慌张",
       "englishTitle": "Where is the subway?",
@@ -154,7 +245,11 @@
         {
           "id": "directions-1",
           "text": "Excuse me, where is the subway?",
-          "chunks": ["Excuse me,", "where is", "the subway?"],
+          "chunks": [
+            "Excuse me,",
+            "where is",
+            "the subway?"
+          ],
           "meaning": "打扰一下，地铁站在哪里？",
           "phonetic": "/ɪkˈskjuːz miː wer ɪz ðə ˈsʌbweɪ/",
           "tip": "Excuse me 的 me 轻读；where is 连起来像 /werɪz/。subway 是美式英语的「地铁」。"
@@ -162,7 +257,10 @@
         {
           "id": "directions-2",
           "text": "Go straight and turn left.",
-          "chunks": ["Go straight", "and turn left."],
+          "chunks": [
+            "Go straight",
+            "and turn left."
+          ],
           "meaning": "直走，然后左转。",
           "phonetic": "/ɡoʊ streɪt ænd tɜːrn left/",
           "tip": "这句通常是对方说给你听。straight 结尾的 /t/ 很轻；and 弱读成 /ən/。"
@@ -170,7 +268,10 @@
         {
           "id": "directions-3",
           "text": "Is it far from here?",
-          "chunks": ["Is it far", "from here?"],
+          "chunks": [
+            "Is it far",
+            "from here?"
+          ],
           "meaning": "离这里远吗？",
           "phonetic": "/ɪz ɪt fɑːr frəm hɪr/",
           "tip": "Is it 连起来读成 /ɪzɪt/；far from 的 from 弱读。"
@@ -178,7 +279,11 @@
         {
           "id": "directions-4",
           "text": "Could you show me on the map?",
-          "chunks": ["Could you", "show me", "on the map?"],
+          "chunks": [
+            "Could you",
+            "show me",
+            "on the map?"
+          ],
           "meaning": "你能在地图上指给我看吗？",
           "phonetic": "/kʊd juː ʃoʊ miː ɑːn ðə mæp/",
           "tip": "Could you 连读，听起来像 /ˈkʊdʒu/；show me 连起来读顺。"
@@ -186,13 +291,18 @@
       ],
       "challenge": {
         "prompt": "你在街上找不到地铁站。礼貌地问路，确认远不远，再请对方在地图上指给你看。",
-        "steps": ["用 Excuse me 礼貌开场", "问地铁站在哪里、远不远", "请对方在地图上指一下"],
+        "steps": [
+          "用 Excuse me 礼貌开场",
+          "问地铁站在哪里、远不远",
+          "请对方在地图上指一下"
+        ],
         "sample": "Excuse me, where is the subway? Is it far from here? Could you show me on the map?",
         "sampleTranslation": "打扰一下，地铁站在哪里？离这里远吗？你能在地图上指给我看吗？"
       }
     },
     {
       "id": "restaurant",
+      "levelId": "foundation",
       "number": "05",
       "title": "在餐厅点餐",
       "englishTitle": "This one, please",
@@ -201,7 +311,11 @@
         {
           "id": "restaurant-1",
           "text": "Could I see the menu, please?",
-          "chunks": ["Could I see", "the menu,", "please?"],
+          "chunks": [
+            "Could I see",
+            "the menu,",
+            "please?"
+          ],
           "meaning": "可以看一下菜单吗？",
           "phonetic": "/kʊd aɪ siː ðə ˈmenjuː pliːz/",
           "tip": "Could I 比 Can I 更客气；menu 重音在前面：MEN-yoo。"
@@ -209,7 +323,11 @@
         {
           "id": "restaurant-2",
           "text": "I'd like this one, please.",
-          "chunks": ["I'd like", "this one,", "please."],
+          "chunks": [
+            "I'd like",
+            "this one,",
+            "please."
+          ],
           "meaning": "我想要这个。",
           "phonetic": "/aɪd laɪk ðɪs wʌn pliːz/",
           "tip": "this 的 th 要轻咬舌尖；this one 连起来更顺。点菜时可以用手指一下图片。"
@@ -217,7 +335,11 @@
         {
           "id": "restaurant-3",
           "text": "No spicy food, please.",
-          "chunks": ["No spicy", "food,", "please."],
+          "chunks": [
+            "No spicy",
+            "food,",
+            "please."
+          ],
           "meaning": "请不要辣。",
           "phonetic": "/noʊ ˈspaɪsi fuːd pliːz/",
           "tip": "spicy 重音在 SPY；food 的 /d/ 轻轻收住。不能吃辣时，这句很实用。"
@@ -225,7 +347,11 @@
         {
           "id": "restaurant-4",
           "text": "Could I get the check, please?",
-          "chunks": ["Could I get", "the check,", "please?"],
+          "chunks": [
+            "Could I get",
+            "the check,",
+            "please?"
+          ],
           "meaning": "可以结账吗？",
           "phonetic": "/kʊd aɪ ɡet ðə tʃek pliːz/",
           "tip": "check 的 ch 像「吃」的开头但更短。美式英语常用 check，英式英语常用 bill。"
@@ -233,13 +359,18 @@
       ],
       "challenge": {
         "prompt": "你在餐厅坐下。想看菜单、指着一道菜点单，说明不要辣，吃完后请服务员结账。",
-        "steps": ["先要菜单", "说想要这一道，并说明不要辣", "吃完后请服务员结账"],
+        "steps": [
+          "先要菜单",
+          "说想要这一道，并说明不要辣",
+          "吃完后请服务员结账"
+        ],
         "sample": "Could I see the menu, please? I'd like this one, please. No spicy food, please. Could I get the check, please?",
         "sampleTranslation": "可以看一下菜单吗？我想要这个。请不要辣。可以结账吗？"
       }
     },
     {
       "id": "friends",
+      "levelId": "foundation",
       "number": "06",
       "title": "把聊天继续下去",
       "englishTitle": "What do you like?",
@@ -248,7 +379,10 @@
         {
           "id": "friends-1",
           "text": "What do you like to do?",
-          "chunks": ["What do you", "like to do?"],
+          "chunks": [
+            "What do you",
+            "like to do?"
+          ],
           "meaning": "你喜欢做什么？",
           "phonetic": "/wʌt duː juː laɪk tə duː/",
           "tip": "like to 连起来读顺；句尾的 do 加重一点，听起来更自然。"
@@ -256,7 +390,11 @@
         {
           "id": "friends-2",
           "text": "I like listening to music.",
-          "chunks": ["I like", "listening to", "music."],
+          "chunks": [
+            "I like",
+            "listening to",
+            "music."
+          ],
           "meaning": "我喜欢听音乐。",
           "phonetic": "/aɪ laɪk ˈlɪsənɪŋ tə ˈmjuːzɪk/",
           "tip": "listening 中间的 t 不发音，读 /ˈlɪsənɪŋ/；music 重音在 MU。"
@@ -264,7 +402,10 @@
         {
           "id": "friends-3",
           "text": "Me too!",
-          "chunks": ["Me", "too!"],
+          "chunks": [
+            "Me",
+            "too!"
+          ],
           "meaning": "我也是！",
           "phonetic": "/miː tuː/",
           "tip": "两个词都短而清楚；说的时候带点笑容，听起来更热情。"
@@ -272,7 +413,10 @@
         {
           "id": "friends-4",
           "text": "Let's keep in touch.",
-          "chunks": ["Let's keep", "in touch."],
+          "chunks": [
+            "Let's keep",
+            "in touch."
+          ],
           "meaning": "我们保持联系吧。",
           "phonetic": "/lets kiːp ɪn tʌtʃ/",
           "tip": "keep in 连起来读；touch 的结尾 /tʃ/ 像轻轻的「吃」。"
@@ -280,9 +424,863 @@
       ],
       "challenge": {
         "prompt": "在兴趣小组遇到一个同学。问对方喜欢做什么，说说你的爱好，最后说一句想保持联系。",
-        "steps": ["问问对方的爱好", "用 I like... 说说你的爱好", "希望以后再聊，就用 Let's keep in touch."],
+        "steps": [
+          "问问对方的爱好",
+          "用 I like... 说说你的爱好",
+          "希望以后再聊，就用 Let's keep in touch."
+        ],
         "sample": "What do you like to do? I like listening to music. Let's keep in touch.",
         "sampleTranslation": "你喜欢做什么？我喜欢听音乐。我们保持联系吧。"
+      }
+    },
+    {
+      "id": "growth-describe",
+      "levelId": "intermediate",
+      "number": "01",
+      "title": "描述人与地方",
+      "englishTitle": "What is it like?",
+      "description": "用 3–4 句说清一个人或一个地方的特点。",
+      "phrases": [
+        {
+          "id": "growth-describe-1",
+          "text": "She is one of the most patient people I know.",
+          "chunks": [
+            "She is",
+            "one of the most",
+            "patient people",
+            "I know."
+          ],
+          "meaning": "她是我认识的最有耐心的人之一。",
+          "phonetic": "/ʃiː ɪz wʌn əv ðə moʊst ˈpeɪʃənt ˈpiːpəl aɪ noʊ/",
+          "tip": "one of the most + 形容词 + 复数名词，是「最……的……之一」。people 本身就是复数，不要说 peoples。"
+        },
+        {
+          "id": "growth-describe-2",
+          "text": "What I like most about my hometown is its peaceful pace of life.",
+          "chunks": [
+            "What I like most",
+            "about my hometown",
+            "is its peaceful",
+            "pace of life."
+          ],
+          "meaning": "我最喜欢家乡的地方，是它平静的生活节奏。",
+          "phonetic": "/wʌt aɪ laɪk moʊst əˈbaʊt maɪ ˈhoʊmtaʊn ɪz ɪts ˈpiːsfəl peɪs əv laɪf/",
+          "tip": "What I like most about ... is ... 是很好用的开头：先说重点，再补充说明。pace of life 连起来读 /peɪs əv laɪf/。"
+        },
+        {
+          "id": "growth-describe-3",
+          "text": "It is a place where people take time to enjoy simple things.",
+          "chunks": [
+            "It is a place",
+            "where people take time",
+            "to enjoy simple things."
+          ],
+          "meaning": "在那里，人们愿意花时间享受简单的事。",
+          "phonetic": "/ɪt ɪz ə pleɪs wer ˈpiːpəl teɪk taɪm tu ɪnˈdʒɔɪ ˈsɪmpəl θɪŋz/",
+          "tip": "a place where ... 用来补充说明一个地方，where 后面要接完整句子。enjoy 的 /dʒ/ 要读成一个音。"
+        },
+        {
+          "id": "growth-describe-4",
+          "text": "Every time I go back, I feel relaxed and refreshed.",
+          "chunks": [
+            "Every time I go back,",
+            "I feel relaxed",
+            "and refreshed."
+          ],
+          "meaning": "每次回去，我都觉得放松，也像重新充满了电。",
+          "phonetic": "/ˈevri taɪm aɪ ɡoʊ bæk aɪ fiːl rɪˈlækst ænd rɪˈfreʃt/",
+          "tip": "relaxed 结尾的 -ed 读 /t/，不要读成 relax-ed；refreshed 表示「精神恢复了」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "描述一个对你影响很大的人，或者你的家乡。说 3–4 句，至少用上一个「What I like most...」或「a place where...」。",
+        "steps": [
+          "先用一句话点出这个人或地方",
+          "补充一个具体特点或细节",
+          "最后说说你的感受"
+        ],
+        "sample": "My hometown is a small city in Zhejiang. What I like most about it is its peaceful pace of life. It is a place where people take time to enjoy simple things. Every time I go back, I feel relaxed and refreshed.",
+        "sampleTranslation": "我的家乡是浙江的一个小城市。我最喜欢的是它平静的生活节奏。在那里，人们愿意花时间享受简单的事。每次回去，我都觉得放松，也像重新充满了电。",
+        "adapt": "把浙江和城市特点换成你的家乡；如果写人，可以把开头换成 He/She is ...。"
+      }
+    },
+    {
+      "id": "growth-story",
+      "levelId": "intermediate",
+      "number": "02",
+      "title": "讲一段经历",
+      "englishTitle": "How did it happen?",
+      "description": "用「开头—经过—结果」讲清一次经历。",
+      "phrases": [
+        {
+          "id": "growth-story-1",
+          "text": "I still remember the first time I gave a presentation in English.",
+          "chunks": [
+            "I still remember",
+            "the first time",
+            "I gave a presentation",
+            "in English."
+          ],
+          "meaning": "我还记得第一次用英语做课堂展示的时候。",
+          "phonetic": "/aɪ stɪl rɪˈmembər ðə fɜːrst taɪm aɪ ɡeɪv ə ˌprezənˈteɪʃən ɪn ˈɪŋɡlɪʃ/",
+          "tip": "give a presentation 是固定搭配；presentation 重音在 -TA-，读 /ˌprezənˈteɪʃən/。"
+        },
+        {
+          "id": "growth-story-2",
+          "text": "At first, I was so nervous that I forgot my words.",
+          "chunks": [
+            "At first,",
+            "I was so nervous",
+            "that I forgot",
+            "my words."
+          ],
+          "meaning": "一开始我太紧张了，把要说的词都忘了。",
+          "phonetic": "/æt fɜːrst aɪ wəz soʊ ˈnɜːrvəs ðæt aɪ fərˈɡɑːt maɪ wɜːrdz/",
+          "tip": "so ... that ... 表示「太……以至于……」；nervous 重音在 NER。forgot 是 forget 的过去式，读 /fərˈɡɑːt/。"
+        },
+        {
+          "id": "growth-story-3",
+          "text": "Instead of giving up, I practiced again and again with my classmates.",
+          "chunks": [
+            "Instead of giving up,",
+            "I practiced",
+            "again and again",
+            "with my classmates."
+          ],
+          "meaning": "我没有放弃，而是和同学一遍又一遍地练。",
+          "phonetic": "/ɪnˈsted əv ˈɡɪvɪŋ ʌp aɪ ˈpræktɪst əˈɡen ænd əˈɡen wɪð maɪ ˈklæsmeɪts/",
+          "tip": "instead of 后面接动词 -ing：giving up。again and again 的两个 again 都读清楚；practiced 结尾读 /t/。"
+        },
+        {
+          "id": "growth-story-4",
+          "text": "In the end, I finished the presentation and felt proud of myself.",
+          "chunks": [
+            "In the end,",
+            "I finished the presentation",
+            "and felt proud of myself."
+          ],
+          "meaning": "最后，我完成了展示，也为自己感到骄傲。",
+          "phonetic": "/ɪn ði end aɪ ˈfɪnɪʃt ðə ˌprezənˈteɪʃən ænd felt praʊd əv maɪˈself/",
+          "tip": "in the end 是「最后、最终」；feel proud of ... 表示「为……感到骄傲」，注意 proud 的结尾 /d/ 要轻。"
+        }
+      ],
+      "challenge": {
+        "prompt": "讲一次你克服困难的经历，可以是学习、比赛或课堂展示。用 3–4 句说清起因、经过和结果。",
+        "steps": [
+          "用 I still remember ... 或 Last year ... 开头",
+          "说清困难是什么",
+          "说你怎么做，最后结果怎样"
+        ],
+        "sample": "Last year, I gave my first presentation in English. At first, I was so nervous that I forgot my words. Instead of giving up, I practiced again and again with my classmates. In the end, I finished the presentation and felt proud of myself.",
+        "sampleTranslation": "去年，我第一次用英语做展示。一开始我太紧张，把词都忘了。我没有放弃，而是和同学一遍遍练习。最后我完成了展示，也为自己感到骄傲。",
+        "adapt": "把展示、比赛等经历换成你的真实故事；结尾也可以换成 I learned a lot from it。"
+      }
+    },
+    {
+      "id": "growth-opinion",
+      "levelId": "intermediate",
+      "number": "03",
+      "title": "说出你的看法",
+      "englishTitle": "What do you think?",
+      "description": "用「观点—理由—例子」把想法说清楚。",
+      "phrases": [
+        {
+          "id": "growth-opinion-1",
+          "text": "In my opinion, speaking practice is more important than memorizing grammar rules.",
+          "chunks": [
+            "In my opinion,",
+            "speaking practice",
+            "is more important",
+            "than memorizing",
+            "grammar rules."
+          ],
+          "meaning": "在我看来，口语练习比背语法规则更重要。",
+          "phonetic": "/ɪn maɪ əˈpɪnjən ˈspiːkɪŋ ˈpræktɪs ɪz mɔːr ɪmˈpɔːrtənt ðæn ˈmeməraɪzɪŋ ˈɡræmər ruːlz/",
+          "tip": "In my opinion 用来亮出观点；memorize 读 /ˈmeməraɪz/，重音在 ME。than 后面接比较的对象。"
+        },
+        {
+          "id": "growth-opinion-2",
+          "text": "The main reason is that language is a tool for communication.",
+          "chunks": [
+            "The main reason is that",
+            "language is a tool",
+            "for communication."
+          ],
+          "meaning": "主要原因是，语言是交流的工具。",
+          "phonetic": "/ðə meɪn ˈriːzən ɪz ðæt ˈlæŋɡwɪdʒ ɪz ə tuːl fər kəˌmjuːnɪˈkeɪʃən/",
+          "tip": "The main reason is that ... 后面接完整句子；communication 重音在 -CA-，长单词不要每个音节都读得一样重。"
+        },
+        {
+          "id": "growth-opinion-3",
+          "text": "For example, we learn from mistakes only when we actually use the language.",
+          "chunks": [
+            "For example,",
+            "we learn from mistakes",
+            "only when we actually",
+            "use the language."
+          ],
+          "meaning": "比如，只有真正使用语言时，我们才能从错误中学习。",
+          "phonetic": "/fər ɪɡˈzæmpəl wi lɜːrn frəm mɪˈsteɪks ˈoʊnli wen wi ˈæktʃuəli juːz ðə ˈlæŋɡwɪdʒ/",
+          "tip": "For example 后面要接例子；actually 读 /ˈæktʃuəli/，口语里常弱读。learn from mistakes 是「从错误中学习」。"
+        },
+        {
+          "id": "growth-opinion-4",
+          "text": "That's why I try to speak English a little every day.",
+          "chunks": [
+            "That's why",
+            "I try to speak English",
+            "a little every day."
+          ],
+          "meaning": "所以，我每天都会试着说一点英语。",
+          "phonetic": "/ðæts waɪ aɪ traɪ tu spiːk ˈɪŋɡlɪʃ ə ˈlɪtəl ˈevri deɪ/",
+          "tip": "That's why ... 用来收束观点、引出行动；a little 表示「一点」。try to 后面接动词原形。"
+        }
+      ],
+      "challenge": {
+        "prompt": "Some students think it is enough to pass English exams. What do you think? 用「观点—理由—例子—结论」回答。",
+        "steps": [
+          "用 In my opinion ... 说出你的观点",
+          "用 The main reason is that ... 给出理由",
+          "用 For example ... 举例，再用 That's why ... 收尾"
+        ],
+        "sample": "In my opinion, passing exams is important, but it is not enough. The main reason is that language is a tool for communication. For example, we need to use English in work and study. That's why I try to speak English a little every day.",
+        "sampleTranslation": "在我看来，通过考试很重要，但这还不够。主要原因是语言是交流的工具。比如，我们在工作和学习中都需要使用英语。所以，我每天都会试着说一点英语。",
+        "adapt": "把理由和例子换成你自己的经历，比如读英文文章、和同学练口语。"
+      }
+    },
+    {
+      "id": "growth-choice",
+      "levelId": "intermediate",
+      "number": "04",
+      "title": "说清一个选择",
+      "englishTitle": "Why did you choose it?",
+      "description": "用「两个原因 + 一个例子 + 结论」解释你的选择。",
+      "phrases": [
+        {
+          "id": "growth-choice-1",
+          "text": "I chose this major for two main reasons.",
+          "chunks": [
+            "I chose this major",
+            "for two main reasons."
+          ],
+          "meaning": "我选择这个专业主要有两个原因。",
+          "phonetic": "/aɪ tʃoʊz ðɪs ˈmeɪdʒər fər tuː meɪn ˈriːzənz/",
+          "tip": "choose 的过去式是 chose，读 /tʃoʊz/。for two main reasons 放在句尾，接下来就可以用 First、Second 展开。"
+        },
+        {
+          "id": "growth-choice-2",
+          "text": "First, I have always been interested in how people communicate.",
+          "chunks": [
+            "First,",
+            "I have always been interested in",
+            "how people communicate."
+          ],
+          "meaning": "第一，我一直对人们如何交流很感兴趣。",
+          "phonetic": "/fɜːrst aɪ hæv ˈɔːlweɪz bɪn ˈɪntrəstɪd ɪn haʊ ˈpiːpəl kəˈmjuːnɪkeɪt/",
+          "tip": "have always been interested in 表示「一直对……感兴趣」；communicate 重音在 -MU-。把这里的内容换成你的专业关键词。"
+        },
+        {
+          "id": "growth-choice-3",
+          "text": "Second, this field offers me a chance to turn my interest into a career.",
+          "chunks": [
+            "Second,",
+            "this field offers me a chance",
+            "to turn my interest",
+            "into a career."
+          ],
+          "meaning": "第二，这个领域让我有机会把兴趣变成职业。",
+          "phonetic": "/ˈsekənd ðɪs fiːld ˈɔːfərz miː ə tʃæns tu tɜːrn maɪ ˈɪntrəst ˈɪntuː ə kəˈrɪr/",
+          "tip": "offer sb. a chance to do ... 是「给某人做……的机会」；turn A into B 是「把 A 变成 B」。career 重音在 -REER-。"
+        },
+        {
+          "id": "growth-choice-4",
+          "text": "That is why I decided to apply for this program.",
+          "chunks": [
+            "That is why",
+            "I decided to apply",
+            "for this program."
+          ],
+          "meaning": "这就是我决定申请这个项目的原因。",
+          "phonetic": "/ðæt ɪz waɪ aɪ dɪˈsaɪdɪd tu əˈplaɪ fər ðɪs ˈproʊɡræm/",
+          "tip": "decide to do ... 是「决定做……」；apply for 后接学位或项目。用 That is why ... 收尾，可以把理由收成一句完整的话。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：Why did you choose your major? 请用「两个原因 + 一个例子 + 结论」回答。",
+        "steps": [
+          "用 I chose this major for two main reasons 开头",
+          "用 First、Second 说两个原因",
+          "用 For example 举一个具体例子，再用 That is why 收尾"
+        ],
+        "sample": "I chose this major for two main reasons. First, I have always been interested in how people communicate. Second, this field offers me a chance to turn my interest into a career. For example, I once helped a foreign visitor find his way in English, and I realized how useful language could be. That is why I decided to apply for this program.",
+        "sampleTranslation": "我选择这个专业主要有两个原因。第一，我一直对人们如何交流很感兴趣。第二，这个领域让我有机会把兴趣变成职业。比如，我曾用英语帮助一位外国游客找到路，也意识到语言可以这么有用。这就是我决定申请这个项目的原因。",
+        "adapt": "把专业、兴趣和经历换成你的；如果还没有相关经历，也可以说一门让你印象深刻的课。"
+      }
+    },
+    {
+      "id": "interview-intro",
+      "levelId": "interview-core",
+      "number": "01",
+      "title": "复试自我介绍",
+      "englishTitle": "Tell us about yourself",
+      "description": "从礼貌开场到收尾，把 60 秒自我介绍说完整。",
+      "phrases": [
+        {
+          "id": "interview-intro-1",
+          "text": "Good morning, professors. I'm glad to be here for this interview.",
+          "chunks": [
+            "Good morning, professors.",
+            "I'm glad to be here",
+            "for this interview."
+          ],
+          "meaning": "各位教授早上好。很高兴来参加这次面试。",
+          "phonetic": "/ɡʊd ˈmɔːrnɪŋ prəˈfesərz aɪm ɡlæd tu bi hɪr fər ðɪs ˈɪntərvjuː/",
+          "tip": "professors 用复数，称呼各位老师；interview 重音在前面 IN-ter-view。如果面试在下午，把 morning 换成 afternoon。"
+        },
+        {
+          "id": "interview-intro-2",
+          "text": "My name is Lina, and I come from Hangzhou, Zhejiang Province.",
+          "chunks": [
+            "My name is Lina,",
+            "and I come from Hangzhou,",
+            "Zhejiang Province."
+          ],
+          "meaning": "我叫莉娜，来自浙江省杭州市。",
+          "phonetic": "/maɪ neɪm ɪz ˈliːnə ænd aɪ kʌm frəm ˈhɑːŋdʒoʊ ˌdʒɜːˈdʒjɑːŋ ˈprɑːvɪns/",
+          "tip": "把名字、城市和省份换成你的信息。Hangzhou 开头像 /hɑːŋ/，结尾 /dʒoʊ/；Zhejiang 有两个 /dʒ/ 音，重音在后一个音节。"
+        },
+        {
+          "id": "interview-intro-3",
+          "text": "I'm a senior at Zhejiang University, majoring in English.",
+          "chunks": [
+            "I'm a senior",
+            "at Zhejiang University,",
+            "majoring in English."
+          ],
+          "meaning": "我是浙江大学英语专业的大四学生。",
+          "phonetic": "/aɪm ə ˈsiːniər æt ˌdʒɜːˈdʒjɑːŋ ˌjuːnɪˈvɜːrsəti ˈmeɪdʒərɪŋ ɪn ˈɪŋɡlɪʃ/",
+          "tip": "senior 指大四学生；majoring in ... 用来介绍专业。已经毕业的话，改成 I graduated from ... with a degree in ...。把学校和专业换成你的。"
+        },
+        {
+          "id": "interview-intro-4",
+          "text": "In my spare time, I enjoy reading and jogging.",
+          "chunks": [
+            "In my spare time,",
+            "I enjoy reading",
+            "and jogging."
+          ],
+          "meaning": "业余时间，我喜欢阅读和慢跑。",
+          "phonetic": "/ɪn maɪ sper taɪm aɪ ɪnˈdʒɔɪ ˈriːdɪŋ ænd ˈdʒɑːɡɪŋ/",
+          "tip": "in my spare time 是「在业余时间」。enjoy 后面接动词 -ing；把 reading 和 jogging 换成你的爱好。"
+        }
+      ],
+      "challenge": {
+        "prompt": "这是复试的第一题：Please introduce yourself briefly. 用 5 句话左右，把开场、基本信息、本科背景、爱好和收尾连起来。",
+        "steps": [
+          "先向老师问好，说明来参加面试",
+          "说名字、家乡、学校和专业",
+          "补一句爱好，再用一句话表达读研愿望"
+        ],
+        "sample": "Good morning, professors. I'm glad to be here for this interview. My name is Lina, and I come from Hangzhou, Zhejiang Province. I'm a senior at Zhejiang University, majoring in English. In my spare time, I enjoy reading and jogging. I hope to continue my study in this field, and I'm ready to work hard.",
+        "sampleTranslation": "各位教授早上好。很高兴来参加这次面试。我叫莉娜，来自浙江省杭州市。我是浙江大学英语专业的大四学生。业余时间，我喜欢阅读和慢跑。我希望继续在这个领域学习，也做好了努力的准备。",
+        "adapt": "把名字、家乡、学校和专业换成你的真实信息；已经毕业的同学，把 I'm a senior at ... 换成 I graduated from ... with a degree in ...。"
+      }
+    },
+    {
+      "id": "interview-motivation",
+      "levelId": "interview-core",
+      "number": "02",
+      "title": "为什么读研、为什么选这里",
+      "englishTitle": "Why this program?",
+      "description": "把「想提升自己」说得具体一点，也说清为什么选这个项目。",
+      "phrases": [
+        {
+          "id": "interview-motivation-1",
+          "text": "I hope to deepen my understanding of my field through postgraduate study.",
+          "chunks": [
+            "I hope to deepen",
+            "my understanding",
+            "of my field",
+            "through postgraduate study."
+          ],
+          "meaning": "我希望通过读研加深对自己所学领域的理解。",
+          "phonetic": "/aɪ hoʊp tu ˈdiːpən maɪ ˌʌndərˈstændɪŋ əv maɪ fiːld θruː ˌpoʊstˈɡrædʒuət ˈstʌdi/",
+          "tip": "deepen 是「加深」，重音在 DEEP；postgraduate 读 /ˌpoʊstˈɡrædʒuət/，重音在 GRAD。through 表示「通过」。"
+        },
+        {
+          "id": "interview-motivation-2",
+          "text": "I'm applying to this program because of its strong reputation in teaching and research.",
+          "chunks": [
+            "I'm applying",
+            "to this program",
+            "because of its strong reputation",
+            "in teaching and research."
+          ],
+          "meaning": "我申请这个项目，是因为它在教学和科研方面声誉很好。",
+          "phonetic": "/aɪm əˈplaɪɪŋ tu ðɪs ˈproʊɡræm bɪˈkɔːz əv ɪts strɔːŋ ˌrepjuˈteɪʃən ɪn ˈtiːtʃɪŋ ænd rɪˈsɜːrtʃ/",
+          "tip": "apply to 后接学校或项目，apply for 后接学位或奖学金；reputation 重音在 -TA-。because of 后面接名词短语，不接句子。"
+        },
+        {
+          "id": "interview-motivation-3",
+          "text": "What attracts me most is the chance to work with experienced teachers and classmates.",
+          "chunks": [
+            "What attracts me most",
+            "is the chance to work",
+            "with experienced teachers",
+            "and classmates."
+          ],
+          "meaning": "最吸引我的是，有机会和经验丰富的老师、同学一起学习。",
+          "phonetic": "/wʌt əˈtrækts miː moʊst ɪz ðə tʃæns tu wɜːrk wɪð ɪkˈspɪriənst ˈtiːtʃərz ænd ˈklæsmeɪts/",
+          "tip": "What attracts me most is ... 是「最吸引我的是……」；experience 加 -d 变成形容词 experienced，重音在 -SPI-。"
+        },
+        {
+          "id": "interview-motivation-4",
+          "text": "If I am admitted, I will make full use of the courses and research opportunities here.",
+          "chunks": [
+            "If I am admitted,",
+            "I will make full use",
+            "of the courses and research",
+            "opportunities here."
+          ],
+          "meaning": "如果被录取，我会充分利用这里的课程和科研机会。",
+          "phonetic": "/ɪf aɪ æm ədˈmɪtɪd aɪ wɪl meɪk fʊl juːs əv ðə ˈkɔːrsɪz ænd rɪˈsɜːrtʃ ˌɑːpərˈtuːnətiz hɪr/",
+          "tip": "admitted 重音在 -MIT-；make full use of 是「充分利用」；opportunities 重音在 -TU-。用条件句能让规划听起来更真诚。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：Why do you want to pursue a master's degree, and why did you choose this university? 请分两部分回答。",
+        "steps": [
+          "先说读研想提升什么",
+          "再说这个学校或项目最吸引你的地方",
+          "最后表个态：如果被录取，你会怎么做"
+        ],
+        "sample": "I hope to deepen my understanding of my field through postgraduate study. I'm applying to this program because of its strong reputation in teaching and research. What attracts me most is the chance to work with experienced teachers and classmates. If I am admitted, I will make full use of the courses and research opportunities here.",
+        "sampleTranslation": "我希望通过读研加深对自己所学领域的理解。我申请这个项目，是因为它在教学和科研方面声誉很好。最吸引我的是，有机会和经验丰富的老师、同学一起学习。如果被录取，我会充分利用这里的课程和科研机会。",
+        "adapt": "把专业方向和「教学、科研」换成目标院校真实的优势；如果已经工作，可以补一句工作让你意识到继续学习的必要。"
+      }
+    },
+    {
+      "id": "interview-research",
+      "levelId": "interview-core",
+      "number": "03",
+      "title": "研究兴趣与本科积累",
+      "englishTitle": "What interests you?",
+      "description": "没有科研经历也不怕：从一门课、一个问题和一次小实践说起。",
+      "phrases": [
+        {
+          "id": "interview-research-1",
+          "text": "I'm particularly interested in how people learn a second language.",
+          "chunks": [
+            "I'm particularly interested in",
+            "how people learn",
+            "a second language."
+          ],
+          "meaning": "我特别感兴趣的是，人们如何学习第二语言。",
+          "phonetic": "/aɪm pərˈtɪkjələrli ˈɪntrəstɪd ɪn haʊ ˈpiːpəl lɜːrn ə ˈsekənd ˈlæŋɡwɪdʒ/",
+          "tip": "be interested in 后面接名词或从句；particularly 重音在 -TIC-。把 second language 换成你报考的方向。"
+        },
+        {
+          "id": "interview-research-2",
+          "text": "As an undergraduate, I took a course on language teaching and learning.",
+          "chunks": [
+            "As an undergraduate,",
+            "I took a course on",
+            "language teaching",
+            "and learning."
+          ],
+          "meaning": "本科时，我上过一门关于语言教与学的课。",
+          "phonetic": "/æz ən ˌʌndərˈɡrædʒuət aɪ tʊk ə kɔːrs ɑːn ˈlæŋɡwɪdʒ ˈtiːtʃɪŋ ænd ˈlɜːrnɪŋ/",
+          "tip": "take a course on ... 表示「上过一门关于……的课」；undergraduate 重音在 -GRAD-。把课程名称换成你学过的一门课。"
+        },
+        {
+          "id": "interview-research-3",
+          "text": "It was through this course that I became interested in how grammar is acquired.",
+          "chunks": [
+            "It was through this course",
+            "that I became interested in",
+            "how grammar is acquired."
+          ],
+          "meaning": "正是通过这门课，我开始对语法是如何习得的感兴趣。",
+          "phonetic": "/ɪt wəz θruː ðɪs kɔːrs ðæt aɪ bɪˈkeɪm ˈɪntrəstɪd ɪn haʊ ˈɡræmər ɪz əˈkwaɪərd/",
+          "tip": "It was ... that ... 是强调句，用来突出「正是……」；acquire 读 /əˈkwaɪər/，这里用被动 is acquired。"
+        },
+        {
+          "id": "interview-research-4",
+          "text": "I hope to explore this topic further and improve my ability to do research.",
+          "chunks": [
+            "I hope to explore",
+            "this topic further",
+            "and improve my ability",
+            "to do research."
+          ],
+          "meaning": "我希望进一步探索这个题目，也提升自己的研究能力。",
+          "phonetic": "/aɪ hoʊp tu ɪkˈsplɔːr ðɪs ˈtɑːpɪk ˈfɜːrðər ænd ɪmˈpruːv maɪ əˈbɪləti tu duː rɪˈsɜːrtʃ/",
+          "tip": "explore 重音在 -SPLORE-；further 表示「进一步」；ability to do ... 是「做……的能力」。坦白说「还在学」并不丢分，愿意探索更重要。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：What is your research interest? 如果你还没有明确的研究方向，就从本科最喜欢的一门课或一次课程论文说起。",
+        "steps": [
+          "用一句话说出你感兴趣的领域",
+          "用课程、论文或小项目说明它从哪里来",
+          "说清读研时想进一步探索什么"
+        ],
+        "sample": "I'm particularly interested in how people learn a second language. As an undergraduate, I took a course on language teaching and learning. It was through this course that I became interested in how grammar is acquired. I hope to explore this topic further and improve my ability to do research.",
+        "sampleTranslation": "我特别感兴趣的是，人们如何学习第二语言。本科时，我上过一门关于语言教与学的课。正是通过这门课，我开始对语法是如何习得的感兴趣。我希望进一步探索这个题目，也提升自己的研究能力。",
+        "adapt": "把「二语学习」「语法习得」换成你的专业方向；没有科研经历，就从一门课、一篇课程论文或一次课堂展示说起。"
+      }
+    },
+    {
+      "id": "interview-plans",
+      "levelId": "interview-core",
+      "number": "04",
+      "title": "读研规划与收尾",
+      "englishTitle": "What are your plans?",
+      "description": "把未来两三年说具体，再用得体的一句话结束面试。",
+      "phrases": [
+        {
+          "id": "interview-plans-1",
+          "text": "If I am admitted, I plan to build a solid foundation in my first year.",
+          "chunks": [
+            "If I am admitted,",
+            "I plan to build",
+            "a solid foundation",
+            "in my first year."
+          ],
+          "meaning": "如果被录取，我计划在第一年打牢基础。",
+          "phonetic": "/ɪf aɪ æm ədˈmɪtɪd aɪ plæn tu bɪld ə ˈsɑːlɪd faʊnˈdeɪʃən ɪn maɪ fɜːrst jɪr/",
+          "tip": "build a solid foundation 是「打牢基础」，foundation 重音在 -DA-。用 first year、second year 能把规划说得更有条理。"
+        },
+        {
+          "id": "interview-plans-2",
+          "text": "In the second year, I hope to join a research project and improve my writing skills.",
+          "chunks": [
+            "In the second year,",
+            "I hope to join",
+            "a research project",
+            "and improve my writing skills."
+          ],
+          "meaning": "第二年，我希望加入一个科研项目，并提高写作能力。",
+          "phonetic": "/ɪn ðə ˈsekənd jɪr aɪ hoʊp tu dʒɔɪn ə rɪˈsɜːrtʃ ˈprɑːdʒekt ænd ɪmˈpruːv maɪ ˈraɪtɪŋ skɪlz/",
+          "tip": "project 作名词时重音在前面 PRO-ject；join a project 是「加入项目」。把 writing skills 换成你想提升的能力。"
+        },
+        {
+          "id": "interview-plans-3",
+          "text": "My long-term goal is to become a teacher who can make a real difference.",
+          "chunks": [
+            "My long-term goal",
+            "is to become a teacher",
+            "who can make",
+            "a real difference."
+          ],
+          "meaning": "我的长期目标是成为一名能真正带来改变的老师。",
+          "phonetic": "/maɪ ˌlɔːŋ tɜːrm ɡoʊl ɪz tu bɪˈkʌm ə ˈtiːtʃər huː kæn meɪk ə riːl ˈdɪfərəns/",
+          "tip": "long-term goal 是「长期目标」；make a real difference 表示「真正带来改变」。把职业换成你想做的事，比如 researcher 或 editor。"
+        },
+        {
+          "id": "interview-plans-4",
+          "text": "Thank you for your time. I look forward to learning from you.",
+          "chunks": [
+            "Thank you for your time.",
+            "I look forward to",
+            "learning from you."
+          ],
+          "meaning": "谢谢各位老师的时间，我期待向你们学习。",
+          "phonetic": "/θæŋk juː fər jʊr taɪm aɪ lʊk ˈfɔːrwərd tu ˈlɜːrnɪŋ frəm juː/",
+          "tip": "look forward to 后面接动词 -ing：learning。说完这句停一下，保持微笑，不要急着转身离开。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：What are your plans for graduate study? 请按「第一年—第二年—长期目标」回答，最后礼貌收尾。",
+        "steps": [
+          "用 If I am admitted ... 开头",
+          "用 first year、second year 分清阶段",
+          "说一个长期目标，再说一句感谢"
+        ],
+        "sample": "If I am admitted, I plan to build a solid foundation in my first year. In the second year, I hope to join a research project and improve my writing skills. My long-term goal is to become a teacher who can make a real difference. Thank you for your time. I look forward to learning from you.",
+        "sampleTranslation": "如果被录取，我计划在第一年打牢基础。第二年，我希望加入一个科研项目，并提高写作能力。我的长期目标是成为一名能真正带来改变的老师。谢谢各位老师的时间，我期待向你们学习。",
+        "adapt": "把长期目标换成你的真实想法；没有明确职业规划，也可以说想成为更专业、更能解决问题的人。"
+      }
+    },
+    {
+      "id": "interview-opinion",
+      "levelId": "interview-sprint",
+      "number": "01",
+      "title": "观点题：两面来看",
+      "englishTitle": "What's your view?",
+      "description": "遇到开放性问题，先说「这个问题可以分两方面看」，再给理由和结论。",
+      "phrases": [
+        {
+          "id": "interview-opinion-1",
+          "text": "That's an interesting question. I'd like to answer it from two sides.",
+          "chunks": [
+            "That's an interesting question.",
+            "I'd like to answer it",
+            "from two sides."
+          ],
+          "meaning": "这是个有意思的问题。我想从两个方面来回答。",
+          "phonetic": "/ðæts ən ˈɪntrəstɪŋ ˈkwestʃən aɪd laɪk tu ˈænsər ɪt frəm tuː saɪdz/",
+          "tip": "先用这句话给自己争取一两秒思考时间；answer 重音在前面 AN-swer，w 不发音。I'd like to 比 I want to 更礼貌。"
+        },
+        {
+          "id": "interview-opinion-2",
+          "text": "On the one hand, online learning makes education more convenient.",
+          "chunks": [
+            "On the one hand,",
+            "online learning",
+            "makes education",
+            "more convenient."
+          ],
+          "meaning": "一方面，在线学习让教育更方便。",
+          "phonetic": "/ɑːn ði wʌn hænd ˈɑːnlaɪn ˈlɜːrnɪŋ meɪks ˌedʒuˈkeɪʃən mɔːr kənˈviːniənt/",
+          "tip": "On the one hand 和 On the other hand 要成对使用；convenient 读 /kənˈviːniənt/，重音在 -VE-，结尾不要读成「特」。"
+        },
+        {
+          "id": "interview-opinion-3",
+          "text": "On the other hand, it requires students to be more self-disciplined.",
+          "chunks": [
+            "On the other hand,",
+            "it requires students",
+            "to be more",
+            "self-disciplined."
+          ],
+          "meaning": "另一方面，它要求学生更加自律。",
+          "phonetic": "/ɑːn ði ˈʌðər hænd ɪt rɪˈkwaɪərz ˈstuːdənts tu bi mɔːr ˌself ˈdɪsəplɪnd/",
+          "tip": "require sb. to do sth. 是「要求某人做某事」；self-disciplined 是「自律的」，重音在 DIS。把 online learning 换成题目讨论的对象。"
+        },
+        {
+          "id": "interview-opinion-4",
+          "text": "In my view, the key is to use technology in a balanced way.",
+          "chunks": [
+            "In my view,",
+            "the key is to use technology",
+            "in a balanced way."
+          ],
+          "meaning": "在我看来，关键是以平衡的方式使用技术。",
+          "phonetic": "/ɪn maɪ vjuː ðə kiː ɪz tu juːz tekˈnɑːlədʒi ɪn ə ˈbælənst weɪ/",
+          "tip": "In my view 用来给出最终观点；the key is to + 动词原形。balanced 的 -ed 读 /t/，in a balanced way 是「以平衡的方式」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "Some people say that AI will replace teachers. What's your opinion? 用「回应问题—一方面—另一方面—我的看法」回答。",
+        "steps": [
+          "先用 That's an interesting question 开头",
+          "说 AI 的一个好处和一个局限",
+          "最后给出自己的判断，不必说得绝对"
+        ],
+        "sample": "That's an interesting question. I'd like to answer it from two sides. On the one hand, AI can help teachers save time and give students more practice. On the other hand, it cannot fully understand a student's needs. In my view, the key is to use AI as a tool, not a replacement. Good teachers still matter.",
+        "sampleTranslation": "这是个有意思的问题。我想从两个方面来回答。一方面，AI 能帮老师节省时间，也能给学生更多练习。另一方面，它不能完全理解一个学生的需求。在我看来，关键是把 AI 当作工具，而不是替代品。好老师仍然很重要。",
+        "adapt": "把 AI 和 teachers 换成题目中的关键词；如果想不到两方面，也可以说「一方面……但我仍然认为……」，再用一个例子说明。"
+      }
+    },
+    {
+      "id": "interview-reading",
+      "levelId": "interview-sprint",
+      "number": "02",
+      "title": "材料复述：先说大意",
+      "englishTitle": "What is the passage about?",
+      "description": "读完一段材料后，先说主旨，再说要点，最后用一句话总结。",
+      "phrases": [
+        {
+          "id": "interview-reading-1",
+          "text": "The passage mainly talks about the impact of artificial intelligence on education.",
+          "chunks": [
+            "The passage mainly talks about",
+            "the impact of artificial intelligence",
+            "on education."
+          ],
+          "meaning": "这篇文章主要讨论了人工智能对教育的影响。",
+          "phonetic": "/ðə ˈpæsɪdʒ ˈmeɪnli tɔːks əˈbaʊt ði ˈɪmpækt əv ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns ɑːn ˌedʒuˈkeɪʃən/",
+          "tip": "The passage mainly talks about ... 是概括主旨的万能开头；impact 重音在前面 IM-pact。artificial intelligence 读 /ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns/，把主题换成材料内容。"
+        },
+        {
+          "id": "interview-reading-2",
+          "text": "The author argues that technology should support teachers rather than replace them.",
+          "chunks": [
+            "The author argues that",
+            "technology should support teachers",
+            "rather than replace them."
+          ],
+          "meaning": "作者认为，技术应该支持老师，而不是取代老师。",
+          "phonetic": "/ði ˈɔːθər ˈɑːrɡjuːz ðæt tekˈnɑːlədʒi ʃʊd səˈpɔːrt ˈtiːtʃərz ˈræðər ðæn rɪˈpleɪs ðem/",
+          "tip": "The author argues that ... 用来转述作者观点；rather than 表示「而不是」，前后连接的两个动作形式要一致。replace 重音在后半部分。"
+        },
+        {
+          "id": "interview-reading-3",
+          "text": "There are two key points I would like to highlight.",
+          "chunks": [
+            "There are two key points",
+            "I would like",
+            "to highlight."
+          ],
+          "meaning": "有两点我想特别强调。",
+          "phonetic": "/ðer ɑːr tuː kiː pɔɪnts aɪ wʊd laɪk tu ˈhaɪlaɪt/",
+          "tip": "There are ... points 是「有……个要点」；highlight 重音在前面 HIGH-light。说这句后停一下，再说 first、second，会更清楚。"
+        },
+        {
+          "id": "interview-reading-4",
+          "text": "In short, the passage reminds us to use new technology wisely.",
+          "chunks": [
+            "In short,",
+            "the passage reminds us",
+            "to use new technology",
+            "wisely."
+          ],
+          "meaning": "总之，这篇文章提醒我们要明智地使用新技术。",
+          "phonetic": "/ɪn ʃɔːrt ðə ˈpæsɪdʒ rɪˈmaɪndz ʌs tu juːz nuː tekˈnɑːlədʒi ˈwaɪzli/",
+          "tip": "In short 是「总之」；remind sb. to do sth. 表示「提醒某人做某事」。wisely 来自 wise，加 -ly 变副词。"
+        }
+      ],
+      "challenge": {
+        "prompt": "你刚读完一篇关于 online learning 的短文。请用 3–4 句复述：先概括主旨，再说一个作者的观点，最后总结。",
+        "steps": [
+          "用 The passage mainly talks about ... 说主旨",
+          "用 The author argues that ... 转述观点",
+          "用 There are two key points ... 或 In short ... 补充和收尾"
+        ],
+        "sample": "The passage mainly talks about the impact of online learning on education. The author argues that online learning should support teachers rather than replace them. There are two key points I would like to highlight. First, it makes learning more flexible. Second, it requires students to be more self-disciplined. In short, the passage reminds us to use online learning wisely.",
+        "sampleTranslation": "这篇文章主要讨论了在线学习对教育的影响。作者认为，在线学习应该支持老师，而不是取代老师。有两点我想强调：第一，它让学习更灵活；第二，它要求学生更自律。总之，这篇文章提醒我们要明智地使用在线学习。",
+        "adapt": "把 online learning 换成材料主题，套用框架；说不全时，先说主旨，再补一个你听懂的要点即可。"
+      }
+    },
+    {
+      "id": "interview-survival",
+      "levelId": "interview-sprint",
+      "number": "03",
+      "title": "没听清、不会答，也能稳住",
+      "englishTitle": "When you get stuck",
+      "description": "准备几句真正能在考场上救急的话，避免一卡住就沉默。",
+      "phrases": [
+        {
+          "id": "interview-survival-1",
+          "text": "Could you please repeat the question in a different way?",
+          "chunks": [
+            "Could you please",
+            "repeat the question",
+            "in a different way?"
+          ],
+          "meaning": "您能用另一种方式再说一遍问题吗？",
+          "phonetic": "/kʊd juː pliːz rɪˈpiːt ðə ˈkwestʃən ɪn ə ˈdɪfərənt weɪ/",
+          "tip": "repeat 重音在 -PEAT；in a different way 是「换一种说法」。这比只说 Pardon? 更清楚、更礼貌。"
+        },
+        {
+          "id": "interview-survival-2",
+          "text": "May I take a moment to organize my thoughts?",
+          "chunks": [
+            "May I take a moment",
+            "to organize my thoughts?"
+          ],
+          "meaning": "可以给我一点时间整理思路吗？",
+          "phonetic": "/meɪ aɪ teɪk ə ˈmoʊmənt tu ˈɔːrɡənaɪz maɪ θɔːts/",
+          "tip": "take a moment 是「花一点时间」；organize my thoughts 是「整理思路」。thoughts 的 th 要咬舌尖，结尾 /ts/ 也要读出来。"
+        },
+        {
+          "id": "interview-survival-3",
+          "text": "I'm not very familiar with this topic, but I can share my initial understanding.",
+          "chunks": [
+            "I'm not very familiar with this topic,",
+            "but I can share",
+            "my initial understanding."
+          ],
+          "meaning": "我对这个话题不太熟悉，但我可以分享初步的理解。",
+          "phonetic": "/aɪm nɑːt ˈveri fəˈmɪliər wɪð ðɪs ˈtɑːpɪk bʌt aɪ kæn ʃer maɪ ɪˈnɪʃəl ˌʌndərˈstændɪŋ/",
+          "tip": "be familiar with 是「对……熟悉」；initial 重音在 -NI-，读 /ɪˈnɪʃəl/。这句话既诚实，也给自己留出了继续回答的空间。"
+        },
+        {
+          "id": "interview-survival-4",
+          "text": "I'm afraid I don't know the exact answer. I would be grateful for your guidance.",
+          "chunks": [
+            "I'm afraid I don't know",
+            "the exact answer.",
+            "I would be grateful",
+            "for your guidance."
+          ],
+          "meaning": "很抱歉，我不知道确切答案。如果您能指导，我会非常感激。",
+          "phonetic": "/aɪm əˈfreɪd aɪ doʊnt noʊ ði ɪɡˈzækt ˈænsər aɪ wʊd bi ˈɡreɪtfəl fər jʊr ˈɡaɪdəns/",
+          "tip": "I'm afraid ... 是委婉地说「恐怕……」；be grateful for ... 是「对……心怀感激」；guidance 重音在前面 GUI-dance。不会时不要编造，诚实加请教也能留下好印象。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问了一个你完全没准备的问题：What do you think of the future of online education? 先请老师稍等或重复，再诚实地说出你能回答的部分。",
+        "steps": [
+          "没听清就用 Could you please repeat ...；需要思考就说 May I take a moment ...",
+          "用 I'm not very familiar with this topic, but ... 开始回答",
+          "说一个你知道的点，不会的地方诚实说明并请教"
+        ],
+        "sample": "Thank you for your question. May I take a moment to organize my thoughts? I'm not very familiar with this topic, but I can share my initial understanding. Online education is convenient, but it also requires students to be self-disciplined. I'm afraid I haven't studied this deeply. I would be grateful for your guidance.",
+        "sampleTranslation": "谢谢老师的问题。可以给我一点时间整理思路吗？我对这个话题不太熟悉，但可以分享初步理解。在线教育很方便，但也要求学生自律。很抱歉，我还没有深入研究过这个问题，如果能得到您的指导，我会非常感激。",
+        "adapt": "把 online education 换成老师问的话题；「不会」不等于结束，说出一个你知道的点，再诚实说明不熟悉的部分。"
+      }
+    },
+    {
+      "id": "interview-followup",
+      "levelId": "interview-sprint",
+      "number": "04",
+      "title": "追问：优点、缺点与合作",
+      "englishTitle": "Tell us more about you",
+      "description": "用例子回答关于性格、短板和团队合作的追问，避免空泛。",
+      "phrases": [
+        {
+          "id": "interview-followup-1",
+          "text": "I would describe myself as a careful and persistent person.",
+          "chunks": [
+            "I would describe myself",
+            "as a careful",
+            "and persistent person."
+          ],
+          "meaning": "我会这样形容自己：一个细心而执着的人。",
+          "phonetic": "/aɪ wʊd dɪˈskraɪb maɪˈself æz ə ˈkerfəl ænd pərˈsɪstənt ˈpɜːrsən/",
+          "tip": "describe ... as ... 是「把……形容为……」；persistent 重音在 -SIST-，表示「坚持不懈的」。把两个形容词换成真正符合你的词。"
+        },
+        {
+          "id": "interview-followup-2",
+          "text": "One of my weaknesses is that I sometimes focus too much on details.",
+          "chunks": [
+            "One of my weaknesses is that",
+            "I sometimes focus",
+            "too much on details."
+          ],
+          "meaning": "我的一个缺点是，有时太关注细节。",
+          "phonetic": "/wʌn əv maɪ ˈwiːknəsɪz ɪz ðæt aɪ ˈsʌmtaɪmz ˈfoʊkəs tuː mʌtʃ ɑːn ˈdiːteɪlz/",
+          "tip": "weakness 的复数 weaknesses 读 /ˈwiːknəsɪz/；focus on 是「专注于」。说缺点时别只说形容词，最好再补一句你怎么改进。"
+        },
+        {
+          "id": "interview-followup-3",
+          "text": "To improve, I set clear priorities and ask my classmates for feedback.",
+          "chunks": [
+            "To improve,",
+            "I set clear priorities",
+            "and ask my classmates",
+            "for feedback."
+          ],
+          "meaning": "为了改进，我会确定好轻重缓急，并请同学给我反馈。",
+          "phonetic": "/tu ɪmˈpruːv aɪ set klɪr praɪˈɔːrətiz ænd æsk maɪ ˈklæsmeɪts fər ˈfiːdbæk/",
+          "tip": "priority 的复数是 priorities，重音在 -OR-；ask sb. for feedback 是「向某人征求反馈」。用具体行动回答「怎么改」比只喊口号更可信。"
+        },
+        {
+          "id": "interview-followup-4",
+          "text": "Working in a team has taught me to listen and communicate clearly.",
+          "chunks": [
+            "Working in a team",
+            "has taught me",
+            "to listen and communicate",
+            "clearly."
+          ],
+          "meaning": "团队合作让我学会了倾听和清楚地沟通。",
+          "phonetic": "/ˈwɜːrkɪŋ ɪn ə tiːm həz tɔːt miː tu ˈlɪsən ænd kəˈmjuːnɪkeɪt ˈklɪrli/",
+          "tip": "动名词短语作主语时，后面的谓语用单数：Working ... has taught ...；taught 是 teach 的过去分词，读 /tɔːt/。communicate 重音在 -MU-。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师说：Tell me about your greatest strength and weakness. 请各用一句话说清，再用一个小例子支撑。",
+        "steps": [
+          "用 I would describe myself as ... 说优点",
+          "用 One of my weaknesses is that ... 说一个真实的短板",
+          "用 To improve ... 或 Working in a team ... 说明你的行动和收获"
+        ],
+        "sample": "I would describe myself as a careful and persistent person. When my writing was not good enough, I revised it many times and asked my teacher for advice. One of my weaknesses is that I sometimes focus too much on details. To improve, I set clear priorities and ask my classmates for feedback. Working in a team has taught me to listen and communicate clearly.",
+        "sampleTranslation": "我会形容自己是一个细心、有毅力的人。写作不够好时，我会改很多遍，并向老师请教。我的一个缺点是，有时太关注细节。为了改进，我会分清轻重缓急，并请同学给我反馈。团队合作让我学会了倾听和清楚沟通。",
+        "adapt": "把优点、缺点和例子换成你自己的真实经历，不要编造很大的故事。一个具体的小例子，比一串形容词更有说服力。"
       }
     }
   ],

@@ -24,7 +24,11 @@ import {
   Square,
   Trophy,
 } from 'lucide-react';
-import { getUnit } from '../data/curriculum';
+import {
+  getLevel,
+  getUnit,
+  levels,
+} from '../data/curriculum';
 import { useRecorder } from '../hooks/useRecorder';
 import { stopAudio } from '../lib/audioPlayer';
 import {
@@ -35,6 +39,7 @@ import { formatClock } from '../lib/format';
 import type {
   AppView,
   Challenge,
+  Level,
   Phrase,
   PracticeSession,
   SessionMode,
@@ -214,6 +219,12 @@ interface PhraseContentProps {
 }
 
 function PhraseContent({ phrase, stepIndex, headingRef }: PhraseContentProps) {
+  const lengthClass =
+    phrase.text.length >= 58
+      ? 'is-long'
+      : phrase.text.length >= 38
+        ? 'is-medium'
+        : '';
   return (
     <>
       <div className="phrase-meta">
@@ -224,7 +235,7 @@ function PhraseContent({ phrase, stepIndex, headingRef }: PhraseContentProps) {
         id="practice-step-title"
         ref={headingRef}
         tabIndex={-1}
-        className="phrase-text"
+        className={`phrase-text ${lengthClass}`}
         lang="en"
         aria-label={phrase.text}
       >
@@ -316,6 +327,12 @@ function ChallengeContent({
               {challenge.sample}
             </p>
             <p className="sample-card__cn">{challenge.sampleTranslation}</p>
+            {challenge.adapt && (
+              <p className="sample-card__adapt">
+                <Lightbulb size={15} strokeWidth={2.1} aria-hidden="true" />
+                <span>{challenge.adapt}</span>
+              </p>
+            )}
             <AudioButtons
               normalSrc={challengeAudioUrl(unit.id)}
               slowSrc={challengeAudioUrl(unit.id, 'slow')}
@@ -341,6 +358,7 @@ function ChallengeContent({
 
 interface CompletionProps {
   unit: Unit;
+  level: Level;
   mode: SessionMode;
   recordedCount: number;
   headingRef: RefObject<HTMLHeadingElement | null>;
@@ -351,6 +369,7 @@ interface CompletionProps {
 
 function Completion({
   unit,
+  level,
   mode,
   recordedCount,
   headingRef,
@@ -375,7 +394,9 @@ function Completion({
           </span>
         </div>
         <p className="eyebrow">
-          {mode === 'review' ? '复习完成' : `第 ${unit.number} 课完成`}
+          {mode === 'review'
+            ? `复习完成 · ${level.code} ${level.name}`
+            : `${level.code} ${level.name} · 第 ${unit.number} 课完成`}
         </p>
         <h1 id="completion-title" ref={headingRef} tabIndex={-1}>
           {didSpeak
@@ -396,7 +417,7 @@ function Completion({
             <>
               这一课已经收进你的学习路径。等方便的时候，打开麦克风，
               <br />
-              先从第一句 <span lang="en">Hi! I'm Lina.</span> 开始。
+              先从第一句 <span lang="en">{unit.phrases[0].text}</span> 开始。
             </>
           )}
         </p>
@@ -404,7 +425,7 @@ function Completion({
         <div className="completion-stats">
           <div>
             <strong>{unit.phrases.length}</strong>
-            <span>句生活短句</span>
+            <span>句口语表达</span>
           </div>
           <div>
             <strong>{recordedCount}</strong>
@@ -507,6 +528,7 @@ export function PracticeView({
     );
   }
 
+  const level = getLevel(unit.levelId) ?? levels[0];
   const progressPercent = finished
     ? 100
     : Math.round((stepIndex / totalSteps) * 100);
@@ -549,8 +571,10 @@ export function PracticeView({
           <div className="practice-progress">
             <div className="practice-progress__meta">
               <span>
-                {session.mode === 'review' ? '复习' : '第 ' + unit.number + ' 课'} ·{' '}
-                {unit.title}
+                {session.mode === 'review'
+                  ? `复习 · ${level.code} ${level.name}`
+                  : `${level.code} ${level.name}`}{' '}
+                · 第 {unit.number} 课 · {unit.title}
               </span>
               <span>{stepCounter}</span>
             </div>
@@ -583,6 +607,7 @@ export function PracticeView({
         {finished ? (
           <Completion
             unit={unit}
+            level={level}
             mode={session.mode}
             recordedCount={recordedCount}
             headingRef={headingRef}
@@ -595,7 +620,9 @@ export function PracticeView({
             <section className="practice-intro">
               <div>
                 <p className="eyebrow">
-                  {session.mode === 'review' ? '复习时间' : `第 ${unit.number} 课`}
+                  {session.mode === 'review'
+                    ? '复习时间'
+                    : `${level.code} ${level.name}`}
                   <span className="eyebrow__sep">/</span>
                   <span lang="en">{unit.englishTitle}</span>
                 </p>

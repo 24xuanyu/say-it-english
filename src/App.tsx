@@ -4,7 +4,11 @@ import { HomeView } from './components/HomeView';
 import { PracticeView } from './components/PracticeView';
 import { ProgressView } from './components/ProgressView';
 import { SiteHeader } from './components/SiteHeader';
-import { getUnit } from './data/curriculum';
+import {
+  DEFAULT_LEVEL_ID,
+  getLevel,
+  getUnit,
+} from './data/curriculum';
 import { stopAudio } from './lib/audioPlayer';
 import {
   completeUnit,
@@ -21,8 +25,18 @@ import type {
   SessionMode,
 } from './types';
 
-const HOME_TITLE = '开口说 · Say It — 英语口语，从一句开始';
+const HOME_TITLE = '开口说 · Say It — 从四级基础到考研复试口语';
 const PROGRESS_TITLE = '我的进步 · 开口说';
+const LEVEL_STORAGE_KEY = 'say-it-level-v1';
+
+function readSavedLevel(): string {
+  try {
+    const saved = window.localStorage.getItem(LEVEL_STORAGE_KEY);
+    return saved && getLevel(saved) ? saved : DEFAULT_LEVEL_ID;
+  } catch {
+    return DEFAULT_LEVEL_ID;
+  }
+}
 
 export function App() {
   const [view, setView] = useState<AppView>('home');
@@ -30,10 +44,19 @@ export function App() {
   const [session, setSession] = useState<PracticeSession | null>(null);
   const [kitOpen, setKitOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [selectedLevelId, setSelectedLevelId] = useState(readSavedLevel);
 
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LEVEL_STORAGE_KEY, selectedLevelId);
+    } catch {
+      // A blocked storage area should not prevent level switching.
+    }
+  }, [selectedLevelId]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60000);
@@ -61,6 +84,8 @@ export function App() {
 
   const startSession = (unitId: string, mode: SessionMode) => {
     stopAudio();
+    const unit = getUnit(unitId);
+    if (unit) setSelectedLevelId(unit.levelId);
     setSession({
       unitId,
       mode,
@@ -107,6 +132,7 @@ export function App() {
         setProgress(loadProgress());
         setNow(new Date());
       }
+      if (event.key === LEVEL_STORAGE_KEY) setSelectedLevelId(readSavedLevel());
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -131,6 +157,8 @@ export function App() {
         <HomeView
           progress={progress}
           now={now}
+          selectedLevelId={selectedLevelId}
+          onSelectLevel={setSelectedLevelId}
           onStartUnit={startSession}
           onOpenKit={handleOpenKit}
         />
@@ -138,6 +166,8 @@ export function App() {
         <ProgressView
           progress={progress}
           now={now}
+          selectedLevelId={selectedLevelId}
+          onSelectLevel={setSelectedLevelId}
           onStartUnit={startSession}
           onReset={resetProgress}
         />

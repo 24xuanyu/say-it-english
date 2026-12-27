@@ -9,7 +9,7 @@ export function SiteFooter() {
           <LogoMark size={36} />
           <div>
             <p className="footer-title">开口说 · Say It</p>
-            <p className="footer-tagline">英语口语，从一句开始。</p>
+            <p className="footer-tagline">从四级到复试，一句一句说清楚。</p>
           </div>
         </div>
         <p className="footer-privacy">
