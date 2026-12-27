@@ -55,8 +55,11 @@ test('private answers can be imported, practiced, exported, and never need an ac
   await expect(page.locator('.answers-lock')).toContainText('只保存在这台设备');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-  const fileInput = page.locator('.answers-file-input');
-  await fileInput.setInputFiles({
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.getByRole('button', { name: '导入本机回答库', exact: true }).click(),
+  ]);
+  await chooser.setFiles({
     name: 'demo-answers.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(demoBank)),
@@ -117,7 +120,11 @@ test('private answers can be imported, practiced, exported, and never need an ac
   expect(exported.answers).toHaveLength(2);
   expect(exported.answers[1].id).toBe('demo-pid');
 
-  await fileInput.setInputFiles({
+  const [brokenChooser] = await Promise.all([
+    page.waitForEvent('filechooser'),
+    page.getByRole('button', { name: '更新本机回答库', exact: true }).click(),
+  ]);
+  await brokenChooser.setFiles({
     name: 'broken.json',
     mimeType: 'application/json',
     buffer: Buffer.from('{broken'),
