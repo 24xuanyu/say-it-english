@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "voice": "en-US-JennyNeural",
+  "title": "开口说",
+  "units": [
+    {
+      "id": "hello",
+      "number": "01",
+      "title": "第一次见面",
+      "englishTitle": "Nice to meet you",
+      "description": "问好、说名字、介绍来自哪里。",
+      "phrases": [
+        {
+          "id": "hello-1",
+          "text": "Hi! I'm Lina.",
+          "chunks": ["Hi!", "I'm Lina."],
+          "meaning": "嗨！我叫莉娜。",
+          "phonetic": "/haɪ aɪm ˈliːnə/",
+          "tip": "I'm 读作一个音 /aɪm/，不要拆成 I am 两个词。把 Lina 换成你的名字试试。"
+        },
+        {
+          "id": "hello-2",
+          "text": "Nice to meet you.",
+          "chunks": ["Nice to", "meet you."],
+          "meaning": "很高兴认识你。",
+          "phonetic": "/naɪs tə miːt juː/",
+          "tip": "to 弱读成 /tə/；meet you 连在一起，听起来像 /ˈmiːtʃuː/。"
+        },
+        {
+          "id": "hello-3",
+          "text": "I'm from China.",
+          "chunks": ["I'm from", "China."],
+          "meaning": "我来自中国。",
+          "phonetic": "/aɪm frəm ˈtʃaɪnə/",
+          "tip": "from 弱读成 /frəm/；China 重音在前面：CHI-na。"
+        },
+        {
+          "id": "hello-4",
+          "text": "I'm a student.",
+          "chunks": ["I'm a", "student."],
+          "meaning": "我是一名学生。",
+          "phonetic": "/aɪm ə ˈstuːdənt/",
+          "tip": "a 弱读成 /ə/，轻轻带过；student 重音在 STU。不是学生的话，也可以把 student 换成你的身份。"
+        }
+      ],
+      "challenge": {
+        "prompt": "第一次见到新同学。用 3–4 句话介绍自己：问好、名字、来自哪里、做什么。",
+        "steps": ["先问好，说出你的名字", "介绍你来自哪里", "说说你的身份，最后说 Nice to meet you"],
+        "sample": "Hi! I'm Lina. I'm from China. I'm a student. Nice to meet you.",
+        "sampleTranslation": "嗨！我叫莉娜。我来自中国。我是一名学生。很高兴认识你。"
+      }
+    },
+    {
+      "id": "smalltalk",
+      "number": "02",
+      "title": "见面聊两句",
+      "englishTitle": "How are you?",
+      "description": "问好、回应，再把问题抛回去。",
+      "phrases": [
+        {
+          "id": "smalltalk-1",
+          "text": "How are you?",
+          "chunks": ["How are", "you?"],
+          "meaning": "你好吗？",
+          "phonetic": "/haʊ ɑːr juː/",
+          "tip": "How are 连起来读成 /haʊər/；句尾轻轻上扬。"
+        },
+        {
+          "id": "smalltalk-2",
+          "text": "I'm good, thanks. And you?",
+          "chunks": ["I'm good,", "thanks.", "And you?"],
+          "meaning": "我很好，谢谢。你呢？",
+          "phonetic": "/aɪm ɡʊd θæŋks ænd juː/",
+          "tip": "thanks 的 th 要把舌尖轻放在上下齿之间；And you 连起来更自然。"
+        },
+        {
+          "id": "smalltalk-3",
+          "text": "What's your name?",
+          "chunks": ["What's your", "name?"],
+          "meaning": "你叫什么名字？",
+          "phonetic": "/wʌts jʊr neɪm/",
+          "tip": "What's your 连起来读顺；name 的 /m/ 要闭住嘴唇。"
+        },
+        {
+          "id": "smalltalk-4",
+          "text": "What do you do?",
+          "chunks": ["What do", "you do?"],
+          "meaning": "你做什么工作？",
+          "phonetic": "/wʌt duː juː duː/",
+          "tip": "两个 do 都读清楚，重音落在最后的 do。可以回答：I'm a student."
+        }
+      ],
+      "challenge": {
+        "prompt": "在英语角遇到一位新朋友。先问好，再问对方的名字和职业。",
+        "steps": ["用 How are you? 开场", "问对方的名字", "问对方做什么工作，然后停一下，让对方回答"],
+        "sample": "Hi! How are you? What's your name? What do you do? Nice to meet you.",
+        "sampleTranslation": "嗨！你好吗？你叫什么名字？你做什么工作？很高兴认识你。"
+      }
+    },
+    {
+      "id": "cafe",
+      "number": "03",
+      "title": "在咖啡馆点单",
+      "englishTitle": "One latte, please",
+      "description": "说出想要的饮品、尺寸，还有堂食或打包。",
+      "phrases": [
+        {
+          "id": "cafe-1",
+          "text": "Can I have a coffee, please?",
+          "chunks": ["Can I have", "a coffee,", "please?"],
+          "meaning": "请给我一杯咖啡。",
+          "phonetic": "/kæn aɪ hæv ə ˈkɔːfi pliːz/",
+          "tip": "Can I 连起来读顺；把 please 放在句尾，语气会更礼貌。"
+        },
+        {
+          "id": "cafe-2",
+          "text": "I'd like a small latte.",
+          "chunks": ["I'd like", "a small", "latte."],
+          "meaning": "我想要一杯小杯拿铁。",
+          "phonetic": "/aɪd laɪk ə smɔːl ˈlɑːteɪ/",
+          "tip": "I'd like 比 I want 更礼貌；latte 重音在前面，读 /ˈlɑːteɪ/。"
+        },
+        {
+          "id": "cafe-3",
+          "text": "For here, please.",
+          "chunks": ["For here,", "please."],
+          "meaning": "在这里喝。",
+          "phonetic": "/fɔːr hɪr pliːz/",
+          "tip": "here 结尾的 /r/ 在美式发音里要读出来。如果想带走，就说 To go, please."
+        },
+        {
+          "id": "cafe-4",
+          "text": "Can I get it to go?",
+          "chunks": ["Can I get it", "to go?"],
+          "meaning": "可以打包带走吗？",
+          "phonetic": "/kæn aɪ ɡet ɪt tə ɡoʊ/",
+          "tip": "get it 连读成 /ˈɡetɪt/；to go 在这里是「带走」，不是「去」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "你走进一家咖啡馆，想点一杯小杯拿铁，今天就坐在店里喝。",
+        "steps": ["先和店员打招呼", "说清楚要小杯拿铁", "告诉店员在这里喝"],
+        "sample": "Hi! I'd like a small latte, please. For here, please.",
+        "sampleTranslation": "嗨！我想要一杯小杯拿铁。在这里喝，谢谢。"
+      }
+    },
+    {
+      "id": "directions",
+      "number": "04",
+      "title": "问路不慌张",
+      "englishTitle": "Where is the subway?",
+      "description": "礼貌开口、听懂方向，再确认一次。",
+      "phrases": [
+        {
+          "id": "directions-1",
+          "text": "Excuse me, where is the subway?",
+          "chunks": ["Excuse me,", "where is", "the subway?"],
+          "meaning": "打扰一下，地铁站在哪里？",
+          "phonetic": "/ɪkˈskjuːz miː wer ɪz ðə ˈsʌbweɪ/",
+          "tip": "Excuse me 的 me 轻读；where is 连起来像 /werɪz/。subway 是美式英语的「地铁」。"
+        },
+        {
+          "id": "directions-2",
+          "text": "Go straight and turn left.",
+          "chunks": ["Go straight", "and turn left."],
+          "meaning": "直走，然后左转。",
+          "phonetic": "/ɡoʊ streɪt ænd tɜːrn left/",
+          "tip": "这句通常是对方说给你听。straight 结尾的 /t/ 很轻；and 弱读成 /ən/。"
+        },
+        {
+          "id": "directions-3",
+          "text": "Is it far from here?",
+          "chunks": ["Is it far", "from here?"],
+          "meaning": "离这里远吗？",
+          "phonetic": "/ɪz ɪt fɑːr frəm hɪr/",
+          "tip": "Is it 连起来读成 /ɪzɪt/；far from 的 from 弱读。"
+        },
+        {
+          "id": "directions-4",
+          "text": "Could you show me on the map?",
+          "chunks": ["Could you", "show me", "on the map?"],
+          "meaning": "你能在地图上指给我看吗？",
+          "phonetic": "/kʊd juː ʃoʊ miː ɑːn ðə mæp/",
+          "tip": "Could you 连读，听起来像 /ˈkʊdʒu/；show me 连起来读顺。"
+        }
+      ],
+      "challenge": {
+        "prompt": "你在街上找不到地铁站。礼貌地问路，确认远不远，再请对方在地图上指给你看。",
+        "steps": ["用 Excuse me 礼貌开场", "问地铁站在哪里、远不远", "请对方在地图上指一下"],
+        "sample": "Excuse me, where is the subway? Is it far from here? Could you show me on the map?",
+        "sampleTranslation": "打扰一下，地铁站在哪里？离这里远吗？你能在地图上指给我看吗？"
+      }
+    },
+    {
+      "id": "restaurant",
+      "number": "05",
+      "title": "在餐厅点餐",
+      "englishTitle": "This one, please",
+      "description": "看菜单、点菜、说忌口，最后大方结账。",
+      "phrases": [
+        {
+          "id": "restaurant-1",
+          "text": "Could I see the menu, please?",
+          "chunks": ["Could I see", "the menu,", "please?"],
+          "meaning": "可以看一下菜单吗？",
+          "phonetic": "/kʊd aɪ siː ðə ˈmenjuː pliːz/",
+          "tip": "Could I 比 Can I 更客气；menu 重音在前面：MEN-yoo。"
+        },
+        {
+          "id": "restaurant-2",
+          "text": "I'd like this one, please.",
+          "chunks": ["I'd like", "this one,", "please."],
+          "meaning": "我想要这个。",
+          "phonetic": "/aɪd laɪk ðɪs wʌn pliːz/",
+          "tip": "this 的 th 要轻咬舌尖；this one 连起来更顺。点菜时可以用手指一下图片。"
+        },
+        {
+          "id": "restaurant-3",
+          "text": "No spicy food, please.",
+          "chunks": ["No spicy", "food,", "please."],
+          "meaning": "请不要辣。",
+          "phonetic": "/noʊ ˈspaɪsi fuːd pliːz/",
+          "tip": "spicy 重音在 SPY；food 的 /d/ 轻轻收住。不能吃辣时，这句很实用。"
+        },
+        {
+          "id": "restaurant-4",
+          "text": "Could I get the check, please?",
+          "chunks": ["Could I get", "the check,", "please?"],
+          "meaning": "可以结账吗？",
+          "phonetic": "/kʊd aɪ ɡet ðə tʃek pliːz/",
+          "tip": "check 的 ch 像「吃」的开头但更短。美式英语常用 check，英式英语常用 bill。"
+        }
+      ],
+      "challenge": {
+        "prompt": "你在餐厅坐下。想看菜单、指着一道菜点单，说明不要辣，吃完后请服务员结账。",
+        "steps": ["先要菜单", "说想要这一道，并说明不要辣", "吃完后请服务员结账"],
+        "sample": "Could I see the menu, please? I'd like this one, please. No spicy food, please. Could I get the check, please?",
+        "sampleTranslation": "可以看一下菜单吗？我想要这个。请不要辣。可以结账吗？"
+      }
+    },
+    {
+      "id": "friends",
+      "number": "06",
+      "title": "把聊天继续下去",
+      "englishTitle": "What do you like?",
+      "description": "聊爱好、找共鸣，再说一句「保持联系」。",
+      "phrases": [
+        {
+          "id": "friends-1",
+          "text": "What do you like to do?",
+          "chunks": ["What do you", "like to do?"],
+          "meaning": "你喜欢做什么？",
+          "phonetic": "/wʌt duː juː laɪk tə duː/",
+          "tip": "like to 连起来读顺；句尾的 do 加重一点，听起来更自然。"
+        },
+        {
+          "id": "friends-2",
+          "text": "I like listening to music.",
+          "chunks": ["I like", "listening to", "music."],
+          "meaning": "我喜欢听音乐。",
+          "phonetic": "/aɪ laɪk ˈlɪsənɪŋ tə ˈmjuːzɪk/",
+          "tip": "listening 中间的 t 不发音，读 /ˈlɪsənɪŋ/；music 重音在 MU。"
+        },
+        {
+          "id": "friends-3",
+          "text": "Me too!",
+          "chunks": ["Me", "too!"],
+          "meaning": "我也是！",
+          "phonetic": "/miː tuː/",
+          "tip": "两个词都短而清楚；说的时候带点笑容，听起来更热情。"
+        },
+        {
+          "id": "friends-4",
+          "text": "Let's keep in touch.",
+          "chunks": ["Let's keep", "in touch."],
+          "meaning": "我们保持联系吧。",
+          "phonetic": "/lets kiːp ɪn tʌtʃ/",
+          "tip": "keep in 连起来读；touch 的结尾 /tʃ/ 像轻轻的「吃」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "在兴趣小组遇到一个同学。问对方喜欢做什么，说说你的爱好，最后说一句想保持联系。",
+        "steps": ["问问对方的爱好", "用 I like... 说说你的爱好", "希望以后再聊，就用 Let's keep in touch."],
+        "sample": "What do you like to do? I like listening to music. Let's keep in touch.",
+        "sampleTranslation": "你喜欢做什么？我喜欢听音乐。我们保持联系吧。"
+      }
+    }
+  ],
+  "firstAid": [
+    {
+      "id": "firstaid-1",
+      "text": "Sorry, I don't understand.",
+      "meaning": "对不起，我没听懂。",
+      "phonetic": "/ˈsɑːri aɪ doʊnt ˌʌndərˈstænd/",
+      "tip": "understand 重音在后半部分：un-der-STAND。"
+    },
+    {
+      "id": "firstaid-2",
+      "text": "Could you say that again?",
+      "meaning": "你能再说一遍吗？",
+      "phonetic": "/kʊd juː seɪ ðæt əˈɡen/",
+      "tip": "Could you 连读成 /ˈkʊdʒu/；that 的 /t/ 轻轻带过。"
+    },
+    {
+      "id": "firstaid-3",
+      "text": "Could you speak more slowly?",
+      "meaning": "你能说慢一点吗？",
+      "phonetic": "/kʊd juː spiːk mɔːr ˈsloʊli/",
+      "tip": "speak 的 /k/ 不要吞掉；more slowly 两个词都读清楚。"
+    },
+    {
+      "id": "firstaid-4",
+      "text": "How do I say it in English?",
+      "meaning": "这个用英语怎么说？",
+      "phonetic": "/haʊ duː aɪ seɪ ɪt ɪn ˈɪŋɡlɪʃ/",
+      "tip": "English 重音在第一个音节：ING-glish。"
+    }
+  ]
+}
