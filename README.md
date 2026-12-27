@@ -3,6 +3,8 @@
 > 别怕说错，先开口。  
 > 给英语基础较弱的学生的零压力英语口语练习小站。
 
+**在线练习：** <https://24xuanyu.github.io/say-it-english/> · **GitHub 仓库：** <https://github.com/24xuanyu/say-it-english>
+
 ![开口说首页](docs/screenshots/home-desktop.png)
 
 不是背单词，也不是刷题。每一课只围绕一个生活场景，练 4 个短句：**先听示范，再跟读，然后录下来回听**。最后还有一个小任务，把刚学的几句话真的用一次。
@@ -46,6 +48,12 @@
 
 全部 **68 段示范音频** 都随项目一起保存：每句慢速和原速各一段，另含 6 段「换你说」参考回答的慢速与原速示范，以及急救包的双速音频。打开页面后听示范不需要联网。
 
+## 在线练习
+
+直接打开 <https://24xuanyu.github.io/say-it-english/> 就能开始，电脑和手机都可以用。页面通过 HTTPS 提供，第一次录音时请允许浏览器使用麦克风。
+
+公开网页由 GitHub Pages 托管。每次推送到 `main` 分支，GitHub Actions 都会先运行单元测试、执行生产构建，再更新网页；工作流配置在 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)。网页只包含静态文件，练习记录保存在你自己的浏览器里。
+
 ## 本地运行
 
 需要 [Node.js](https://nodejs.org/) 20.19 或更高版本、npm，以及较新的 Chrome 或 Edge。
@@ -63,15 +71,15 @@ npm run dev
 - 第一次点「开始录音」时，请在浏览器弹窗里点「允许」。
 - 想检查生产构建，可以运行 `npm run build`，再运行 `npm run preview`（默认是 <http://127.0.0.1:4173/>）。
 
-### 不公开也能打开：GitHub Codespaces
+### 用 GitHub Codespaces 打开
 
-仓库保持私有，所以没有发布公开网页。想换台电脑或不想在本机装环境，可以在 GitHub 仓库页点 **Code → Codespaces → Create codespace on main**。仓库已带有 `.devcontainer` 配置，会安装依赖；随后在终端运行：
+想改代码或不想在本机装环境，可以在 GitHub 仓库页点 **Code → Codespaces → Create codespace on main**。仓库已带有 `.devcontainer` 配置，会安装依赖；随后在终端运行：
 
 ```bash
 npm run dev -- --host 0.0.0.0
 ```
 
-再到编辑器的 **Ports** 面板打开 5173 端口的转发地址即可。这个地址同样只有你（或拥有该私有仓库权限的人）能打开，麦克风在 HTTPS 转发地址里可用。Codespaces 的可用时长取决于你账号的额度。
+再到编辑器的 **Ports** 面板打开 5173 端口的转发地址即可，麦克风在 HTTPS 转发地址里可用。Codespaces 的可用时长取决于你账号的额度。
 
 ## 隐私与边界
 
@@ -115,6 +123,7 @@ say-it-english/
 ├─ tests/                      # Vitest 单元测试
 ├─ e2e/                        # Playwright 端到端与无障碍测试
 ├─ docs/screenshots/           # README 截图
+├─ .github/workflows/          # GitHub Pages 自动部署
 └─ .devcontainer/              # GitHub Codespaces 配置
 ```
 
