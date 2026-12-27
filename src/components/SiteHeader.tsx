@@ -41,6 +41,14 @@ export function SiteHeader({ view, onNavigate, onOpenKit }: SiteHeaderProps) {
           >
             我的进步
           </button>
+          <button
+            type="button"
+            className={`nav-pill ${view === 'answers' ? 'is-active' : ''}`}
+            aria-current={view === 'answers' ? 'page' : undefined}
+            onClick={() => onNavigate('answers')}
+          >
+            我的回答
+          </button>
         </nav>
 
         <button type="button" className="kit-button" onClick={onOpenKit}>

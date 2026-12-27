@@ -141,5 +141,20 @@ async function preparePage(viewport) {
   await context.close();
 }
 
+// 6. My Answers — armed only with the generic example bank from the repo.
+{
+  const { context, page } = await preparePage({ width: 1440, height: 1000 });
+  await page.getByRole('button', { name: '我的回答', exact: true }).click();
+  await page
+    .locator('.answers-file-input')
+    .setInputFiles(path.join(outputDir, '../answer-bank.example.json'));
+  await page.locator('.answer-list-card').first().waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, 'answers-demo.png'),
+    animations: 'disabled',
+  });
+  await context.close();
+}
+
 await browser.close();
 console.log(`Screenshots refreshed in ${outputDir}`);

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "我的复试回答库（示例）",
+  "answers": [
+    {
+      "id": "example-project",
+      "zhTitle": "示例：讲一个课程项目",
+      "question": "Tell me about a project you worked on.",
+      "targetSeconds": 45,
+      "keywords": [
+        "goal",
+        "my role",
+        "method",
+        "result",
+        "what I learned"
+      ],
+      "answer": "Last semester, I worked on a small line-following robot with two classmates. Our goal was to make the robot follow a black line and stop at a marked point.\n\nI was responsible for the control program and the sensor testing. We tested the robot several times and changed the control parameters to reduce turning errors. In the end, the robot finished the course reliably.\n\nThis project taught me how to turn a simple control idea into a working system. It also showed me that testing and small improvements matter as much as the first design.",
+      "notes": [
+        "把项目名称、你的职责、测试结果换成你的真实经历。",
+        "如果被追问某个技术细节，只说你能解释的部分，不确定就诚实说明。"
+      ]
+    },
+    {
+      "id": "example-pid",
+      "zhTitle": "示例：解释 PID",
+      "question": "What is PID?",
+      "targetSeconds": 50,
+      "keywords": [
+        "feedback controller",
+        "proportional",
+        "integral",
+        "derivative",
+        "tuning trade-offs"
+      ],
+      "answer": "PID is a feedback controller with three terms: proportional, integral, and derivative. The proportional term responds to the current error. The integral term can remove steady-state error. The derivative term responds to the rate of change of the error.\n\nIn practice, we tune the three gains. If the proportional gain is too large, the system may oscillate. If the integral action is too aggressive when the actuator saturates, integral windup can occur. If the derivative gain is too large, it may amplify noise.\n\nPID is simple and widely used, but it may not perform well for strongly nonlinear systems or systems with hard constraints.",
+      "notes": [
+        "没真正调过 PID 就不要说 “I tuned PID”。",
+        "准备好解释积分饱和和微分噪声；不记得细节就诚实说。"
+      ]
+    }
+  ]
+}

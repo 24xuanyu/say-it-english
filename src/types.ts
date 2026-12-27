@@ -52,7 +52,7 @@ export interface Curriculum {
   firstAid: FirstAidPhrase[];
 }
 
-export type AppView = 'home' | 'progress';
+export type AppView = 'home' | 'progress' | 'answers';
 export type SessionMode = 'lesson' | 'review';
 
 export interface PracticeSession {
@@ -60,4 +60,26 @@ export interface PracticeSession {
   unitId: string;
   startedAt: number;
   returnView: AppView;
+}
+
+export interface AnswerReference {
+  label: string;
+  url: string;
+}
+
+export interface PersonalAnswer {
+  id: string;
+  zhTitle: string;
+  question: string;
+  answer: string;
+  targetSeconds: number;
+  keywords: string[];
+  notes: string[];
+  references?: AnswerReference[];
+}
+
+export interface PersonalAnswerBank {
+  version: 1;
+  title: string;
+  answers: PersonalAnswer[];
 }

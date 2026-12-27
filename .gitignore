@@ -6,5 +6,6 @@ test-results
 coverage
 *.tsbuildinfo
 *.local
+private/
 .DS_Store
 Thumbs.db

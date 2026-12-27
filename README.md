@@ -25,7 +25,7 @@
 
 ## 机器人专业英语（L5）
 
-L5 围绕你的三门本科课程展开，不是只背一张专业词汇表，而是练「老师问一个概念，你能用英语解释两三句」：
+L5 围绕机器人工程的三门核心课程展开，不是只背一张专业词汇表，而是练「老师问一个概念，你能用英语解释两三句」：
 
 | 课 | 主题 | 你会开口说的内容 |
 | --- | --- | --- |
@@ -50,6 +50,19 @@ L5 围绕你的三门本科课程展开，不是只背一张专业词汇表，�
 
 - [上海科技大学信息科学与技术学院 2026 年招收硕士研究生复试工作规程](https://sist.shanghaitech.edu.cn/_t335/2026/0316/c7339a1119896/page.htm)
 - [上海科技大学信息科学与技术学院 2026 年硕士研究生招生专业目录](https://sist.shanghaitech.edu.cn/2025/1009/c7339a1115699/page.htm)
+
+## 我的回答（只保存在本机）
+
+公共题库练的是通用表达；真正面试时，还要用自己的学校、成绩、项目和科研经历作答。顶部导航的 **「我的回答」** 可以导入一册个人回答库（JSON），按「看关键词 → 录音 → 对照全文 → 看核对提示」练习。每道题可以标目标时长、开口关键词、个人答案、面试前核对提示和参考链接。
+
+![我的回答（示例回答库）](docs/screenshots/answers-demo.png)
+
+- JSON 格式示例：[`docs/answer-bank.example.json`](docs/answer-bank.example.json)。
+- 导入后只保存在当前浏览器的 `localStorage`（`say-it-personal-answers-v1`），不会上传，也不会进入这个公开仓库。
+- 支持导出备份；换浏览器、清除站点数据或换设备后，需要重新导入。
+- 个人回答在浏览器里是未加密文本。请不要在公共电脑上使用，也不要把包含真实姓名、学校、成绩、奖项或论文信息的回答库提交到公开仓库。
+
+**建议的使用方式：** 先把一题的答案改成自己的真实版本，再只看关键词开口说；录完回听，最后才展开全文。不会背稿不是问题，目标是听到问题时能自然地说出要点。
 
 ## 为什么适合基础较弱的学生
 
@@ -119,19 +132,19 @@ npm run dev -- --host 0.0.0.0
 
 - **没有账号和后端。** 所有练习内容都是项目里的静态文件，不需要注册、登录或连接数据库。
 - **录音没有上传。** 录音由浏览器 `MediaRecorder` 在本机处理，只生成当前页面的临时音频地址；切换句子、离开练习或刷新页面时会释放。页面没有上传录音的接口。
-- **进度只存在本机浏览器。** 连续天数、完成课程、开口次数等保存在 `localStorage` 的 `say-it-progress-v1` 项里，所选等级保存在 `say-it-level-v1` 项里。换浏览器、清除站点数据后会丢失。
+- **进度只存在本机浏览器。** 连续天数、完成课程、开口次数等保存在 `localStorage` 的 `say-it-progress-v1` 项里，所选等级保存在 `say-it-level-v1` 项里，手动导入的个人回答保存在 `say-it-personal-answers-v1` 项里。换浏览器、清除站点数据后会丢失。
 - **不评判发音。** 这里没有语音识别打分。练习方式是「听示范 → 自己说 → 录下来对比」，而不是给发音打一个分数。
 - **没有遥测或外链请求。** 字体、图标、音频都在项目里；运行时不请求第三方服务。
 
 ## 测试
 
 ```bash
-npm run check        # 18 个单元测试 + TypeScript 检查 + 生产构建
-npm run test:e2e     # 8 个 Playwright 浏览器测试
+npm run check        # 26 个单元测试 + TypeScript 检查 + 生产构建
+npm run test:e2e     # 9 个 Playwright 浏览器测试
 npm run test:all     # 以上全部
 ```
 
-端到端测试覆盖：五个等级切换与选择保留、听示范、模拟麦克风录音与回放、完整学完一课、刷新后进度保留、到期复习、重置确认、手机端无法录音时的跳过路径，以及 axe-core 的 WCAG A/AA 自动检查。测试使用的是 Chromium 的假麦克风，不会采集真实声音。
+端到端测试覆盖：五个等级切换与选择保留、听示范、模拟麦克风录音与回放、完整学完一课、刷新后进度保留、到期复习、重置确认、手机端无法录音时的跳过路径、个人回答库的导入/练习/导出，以及 axe-core 的 WCAG A/AA 自动检查。测试使用的是 Chromium 的假麦克风和示例回答，不会采集真实声音或读取真实个人回答。
 
 - Windows 上默认使用本机安装的 Microsoft Edge。
 - macOS / Linux 上请先运行 `npx playwright install chromium`，再运行端到端测试。
@@ -147,17 +160,20 @@ say-it-english/
 │  │  ├─ LevelTabs.tsx         # 五个等级的切换与到期提示
 │  │  ├─ PracticeView.tsx      # 听、说、录、回听与「换你说」
 │  │  ├─ ProgressView.tsx      # 开口足迹、徽章、等级进度、重置
+│  │  ├─ AnswersView.tsx       # 仅本机保存的「我的回答」练习
 │  │  ├─ EmergencyKit.tsx      # 四句救场短句弹窗
 │  │  └─ AudioButtons.tsx      # 共用双速示范按钮
 │  ├─ data/curriculum.json     # 五级课程：文本、翻译、音标、提示
 │  ├─ hooks/useRecorder.ts     # 麦克风、MediaRecorder、临时音频地址
 │  ├─ lib/progress.ts          # 连续天数、复习间隔、本地存储
+│  ├─ lib/personalAnswers.ts   # 本机回答库的解析、校验、导入导出
 │  └─ styles.css               # 响应式视觉样式
 ├─ public/audio/               # 248 段内置示范音频
 ├─ scripts/generate-audio.mjs  # 按课程内容重新生成音频
 ├─ tests/                      # Vitest 单元测试
 ├─ e2e/                        # Playwright 端到端与无障碍测试
 ├─ docs/screenshots/           # README 截图
+├─ docs/answer-bank.example.json # 通用示例回答库（不含真实个人信息）
 ├─ .github/workflows/          # GitHub Pages 自动部署
 └─ .devcontainer/              # GitHub Codespaces 配置
 ```

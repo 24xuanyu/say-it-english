@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnswersView } from './components/AnswersView';
 import { EmergencyKit } from './components/EmergencyKit';
 import { HomeView } from './components/HomeView';
 import { PracticeView } from './components/PracticeView';
@@ -27,6 +28,7 @@ import type {
 
 const HOME_TITLE = '开口说 · Say It — 考研复试与机器人专业英语';
 const PROGRESS_TITLE = '我的进步 · 开口说';
+const ANSWERS_TITLE = '我的回答 · 开口说';
 const LEVEL_STORAGE_KEY = 'say-it-level-v1';
 
 function readSavedLevel(): string {
@@ -68,7 +70,12 @@ export function App() {
       const unit = getUnit(session.unitId);
       document.title = unit ? `${unit.title} · 开口说` : '练习 · 开口说';
     } else {
-      document.title = view === 'home' ? HOME_TITLE : PROGRESS_TITLE;
+      document.title =
+        view === 'home'
+          ? HOME_TITLE
+          : view === 'progress'
+            ? PROGRESS_TITLE
+            : ANSWERS_TITLE;
     }
   }, [view, session]);
 
@@ -162,7 +169,7 @@ export function App() {
           onStartUnit={startSession}
           onOpenKit={handleOpenKit}
         />
-      ) : (
+      ) : view === 'progress' ? (
         <ProgressView
           progress={progress}
           now={now}
@@ -171,6 +178,8 @@ export function App() {
           onStartUnit={startSession}
           onReset={resetProgress}
         />
+      ) : (
+        <AnswersView onRecorded={handleRecorded} />
       )}
 
       <EmergencyKit open={kitOpen} onClose={() => setKitOpen(false)} />

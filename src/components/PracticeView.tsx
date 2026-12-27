@@ -60,7 +60,7 @@ interface RecordingPanelProps {
   hasRecordedCurrent: boolean;
 }
 
-function RecordingPanel({
+export function RecordingPanel({
   recorder,
   hasRecordedCurrent,
 }: RecordingPanelProps) {
