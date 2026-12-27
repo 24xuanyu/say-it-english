@@ -112,9 +112,15 @@ export function RecordingPanel({
   const isRecording = status === 'recording';
   const isRequesting = status === 'requesting';
   const [devices, setDevices] = useState<AudioInputDevice[]>([]);
+  const hasSavedMicChoiceRef = useRef(false);
   const [preferredDeviceId, setPreferredDeviceId] = useState<string>(() => {
     try {
-      return window.localStorage.getItem(MIC_DEVICE_KEY) || 'default';
+      const saved = window.localStorage.getItem(MIC_DEVICE_KEY);
+      if (saved) {
+        hasSavedMicChoiceRef.current = true;
+        return saved;
+      }
+      return 'default';
     } catch {
       return 'default';
     }
@@ -163,6 +169,21 @@ export function RecordingPanel({
     }
   }, [status, refreshDevices]);
 
+  // Quark's system-default input can be a low-gain Realtek source rather than
+  // the laptop microphone array. Use the array input on first use there unless
+  // the learner has already made an explicit choice.
+  useEffect(() => {
+    if (hasSavedMicChoiceRef.current || devices.length === 0) return;
+    if (!/Quark/i.test(navigator.userAgent)) return;
+    const arrayMic = devices.find(
+      (device) =>
+        /(麦克风阵列.*Realtek|Realtek.*麦克风阵列|microphone array)/i.test(
+          device.label,
+        ) && !/UU远程|虚拟|virtual/i.test(device.label),
+    );
+    if (arrayMic) setPreferredDeviceId(arrayMic.deviceId);
+  }, [devices]);
+
   const selectedDeviceId =
     preferredDeviceId === 'default' ||
     devices.length === 0 ||
@@ -171,13 +192,10 @@ export function RecordingPanel({
       : 'default';
 
   const chooseDevice = (deviceId: string) => {
+    hasSavedMicChoiceRef.current = true;
     setPreferredDeviceId(deviceId);
     try {
-      if (deviceId === 'default') {
-        window.localStorage.removeItem(MIC_DEVICE_KEY);
-      } else {
-        window.localStorage.setItem(MIC_DEVICE_KEY, deviceId);
-      }
+      window.localStorage.setItem(MIC_DEVICE_KEY, deviceId);
     } catch {
       // A blocked storage area should not prevent choosing a microphone.
     }
@@ -316,7 +334,7 @@ export function RecordingPanel({
             </button>
             {quietRecording && (
               <p className="record-level-warning" role="status">
-                这段录音几乎没有声音。请检查下方「麦克风」是否选对，换一个麦克风再录一次。
+                这段录音几乎没有声音。请检查下方「麦克风」：优先选择名称里带「阵列」的实体麦克风，再点「再录一次」。
               </p>
             )}
             {playbackError && (
