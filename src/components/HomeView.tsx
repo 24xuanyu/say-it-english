@@ -121,7 +121,7 @@ export function HomeView({
               <span className="hero__title-accent">先开口。</span>
             </h1>
             <p className="hero__lead">
-              从四级基础到考研复试：先练自我介绍、读研动机和研究计划，再练观点题和追问。
+              从四级基础到考研复试：先练自我介绍、读研动机和研究计划，再用英语讲清自动控制、嵌入式与机器人。
               每天 10 分钟，听一句、跟一句、录一句。
             </p>
             <p className="hero__level">
@@ -264,7 +264,7 @@ export function HomeView({
             <p className="section-heading__aside">
               {levels.length} 个等级 · {units.length} 个场景 · {totalPhrases} 句
               <br />
-              目标复试可从 L3 开始；长句总卡住，就到 L2 补句型。
+              机器人方向直接练 L5；通用复试从 L3 开始。
             </p>
           </div>
 

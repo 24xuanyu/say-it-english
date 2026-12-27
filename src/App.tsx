@@ -25,7 +25,7 @@ import type {
   SessionMode,
 } from './types';
 
-const HOME_TITLE = '开口说 · Say It — 从四级基础到考研复试口语';
+const HOME_TITLE = '开口说 · Say It — 考研复试与机器人专业英语';
 const PROGRESS_TITLE = '我的进步 · 开口说';
 const LEVEL_STORAGE_KEY = 'say-it-level-v1';
 

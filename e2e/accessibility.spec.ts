@@ -22,7 +22,7 @@ test('the practice screen has no detectable WCAG A/AA violations', async ({ page
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
   await expect(
     page.getByRole('heading', {
-      name: "Good morning, professors. I'm glad to be here for this interview.",
+      name: "A control system adjusts a device's behavior to reach a desired goal.",
       level: 2,
     }),
   ).toBeVisible();

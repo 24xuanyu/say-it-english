@@ -6,7 +6,7 @@ export const levels = curriculum.levels;
 export const units = curriculum.units;
 export const firstAid = curriculum.firstAid;
 export const totalPhrases = units.reduce((total, unit) => total + unit.phrases.length, 0);
-export const DEFAULT_LEVEL_ID = 'interview-core';
+export const DEFAULT_LEVEL_ID = 'robotics-english';
 
 export function getUnit(unitId: string): Unit | undefined {
   return units.find((unit) => unit.id === unitId);

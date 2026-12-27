@@ -13,28 +13,52 @@ import {
 } from '../src/data/curriculum';
 
 describe('curriculum content', () => {
-  it('contains four progressive levels with four phrases per unit', () => {
-    expect(levels).toHaveLength(4);
-    expect(units).toHaveLength(18);
-    expect(totalPhrases).toBe(72);
+  it('contains five progressive levels with four phrases per unit', () => {
+    expect(levels).toHaveLength(5);
+    expect(units).toHaveLength(24);
+    expect(totalPhrases).toBe(96);
     expect(firstAid).toHaveLength(4);
-    expect(levels.map((level) => level.code)).toEqual(['L1', 'L2', 'L3', 'L4']);
+    expect(levels.map((level) => level.code)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5']);
     expect(levels.map((level) => level.name)).toEqual([
       '基础开口',
       '四级进阶',
       '复试核心',
       '复试冲刺',
+      '机器人专业英语',
     ]);
     expect(levels.filter((level) => level.exam).map((level) => level.id)).toEqual([
       'interview-core',
       'interview-sprint',
+      'robotics-english',
     ]);
-    expect(DEFAULT_LEVEL_ID).toBe('interview-core');
-    expect(getLevel(DEFAULT_LEVEL_ID)?.name).toBe('复试核心');
+    expect(DEFAULT_LEVEL_ID).toBe('robotics-english');
+    expect(getLevel(DEFAULT_LEVEL_ID)?.name).toBe('机器人专业英语');
 
     expect(levels.map((level) => getUnitsForLevel(level.id).length)).toEqual([
-      6, 4, 4, 4,
+      6, 4, 4, 4, 6,
     ]);
+    const roboticsUnits = getUnitsForLevel('robotics-english');
+    expect(roboticsUnits.map((unit) => unit.title)).toEqual([
+      '自动控制原理',
+      '嵌入式系统',
+      '机器人学',
+      '课程项目：把理论做成系统',
+      '上科大 080900：专业匹配与研究方向',
+      '英文个人陈述与简历',
+    ]);
+    expect(
+      roboticsUnits
+        .flatMap((unit) => unit.phrases.map((phrase) => phrase.text))
+        .join(' '),
+    ).toMatch(/closed-loop/i);
+    expect(roboticsUnits[1].phrases.map((phrase) => phrase.text).join(' ')).toMatch(
+      /microcontroller/i,
+    );
+    expect(roboticsUnits[2].phrases.map((phrase) => phrase.text).join(' ')).toMatch(
+      /kinematics/i,
+    );
+    expect(roboticsUnits[4].description).toContain('上海科技大学 080900');
+    expect(roboticsUnits[4].challenge.prompt).toContain('电子科学与技术');
     for (const level of levels) {
       const levelUnits = getUnitsForLevel(level.id);
       expect(levelUnits.map((unit) => unit.number)).toEqual(
@@ -100,7 +124,7 @@ describe('bundled pronunciation audio', () => {
   ];
 
   it('ships both speeds for every phrase and challenge sample', () => {
-    expect(requiredFiles).toHaveLength(188);
+    expect(requiredFiles).toHaveLength(248);
     for (const file of requiredFiles) {
       const fullPath = resolve(audioDir, file);
       expect(existsSync(fullPath), `missing ${file}`).toBe(true);

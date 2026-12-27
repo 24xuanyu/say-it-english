@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "voice": "en-US-JennyNeural",
   "title": "开口说",
   "levels": [
@@ -35,6 +35,15 @@
       "tagline": "接住观点题和追问",
       "description": "练观点题、材料复述、没听清时的应对，以及关于个人特质的追问。",
       "outcome": "遇到没准备的问题，也能先稳住、再开口，用清楚的逻辑说出自己的看法。",
+      "exam": true
+    },
+    {
+      "id": "robotics-english",
+      "code": "L5",
+      "name": "机器人专业英语",
+      "tagline": "用英语讲清你的专业课",
+      "description": "围绕自动控制原理、嵌入式系统、机器人学，以及课程项目、上海科技大学 080900 电子科学与技术方向和英文个人陈述。",
+      "outcome": "能用英语解释专业核心概念、介绍一个机器人项目，并说清你的课程基础、读研方向和个人优势。",
       "exam": true
     }
   ],
@@ -1281,6 +1290,433 @@
         "sample": "I would describe myself as a careful and persistent person. When my writing was not good enough, I revised it many times and asked my teacher for advice. One of my weaknesses is that I sometimes focus too much on details. To improve, I set clear priorities and ask my classmates for feedback. Working in a team has taught me to listen and communicate clearly.",
         "sampleTranslation": "我会形容自己是一个细心、有毅力的人。写作不够好时，我会改很多遍，并向老师请教。我的一个缺点是，有时太关注细节。为了改进，我会分清轻重缓急，并请同学给我反馈。团队合作让我学会了倾听和清楚沟通。",
         "adapt": "把优点、缺点和例子换成你自己的真实经历，不要编造很大的故事。一个具体的小例子，比一串形容词更有说服力。"
+      }
+    },
+    {
+      "id": "robot-control",
+      "levelId": "robotics-english",
+      "number": "01",
+      "title": "自动控制原理",
+      "englishTitle": "Automatic Control",
+      "description": "用英语说清闭环、反馈、PID 和稳定性。",
+      "phrases": [
+        {
+          "id": "robot-control-1",
+          "text": "A control system adjusts a device's behavior to reach a desired goal.",
+          "chunks": [
+            "A control system",
+            "adjusts a device's behavior",
+            "to reach a desired goal."
+          ],
+          "meaning": "控制系统通过调节设备的行为来达到期望目标。",
+          "phonetic": "/ə kənˈtroʊl ˈsɪstəm əˈdʒʌsts ə dɪˈvaɪsɪz bɪˈheɪvjər tu riːtʃ ə dɪˈzaɪrd ɡoʊl/",
+          "tip": "control 作名词时重音在前面 CON-trol；device's 读 /dɪˈvaɪsɪz/；behavior 是美式拼写，读 /bɪˈheɪvjər/。"
+        },
+        {
+          "id": "robot-control-2",
+          "text": "Closed-loop control uses feedback to compare the output with the reference.",
+          "chunks": [
+            "Closed-loop control",
+            "uses feedback",
+            "to compare the output",
+            "with the reference."
+          ],
+          "meaning": "闭环控制利用反馈，把输出与参考值进行比较。",
+          "phonetic": "/kloʊzd luːp kənˈtroʊl ˈjuːzɪz ˈfiːdbæk tu kəmˈper ði ˈaʊtpʊt wɪð ðə ˈrefərəns/",
+          "tip": "closed-loop 里的 loop 读 /luːp/；feedback 是「反馈」；compare A with B 是「把 A 和 B 比较」。"
+        },
+        {
+          "id": "robot-control-3",
+          "text": "The PID controller reduces error by adjusting the control input.",
+          "chunks": [
+            "The PID controller",
+            "reduces error",
+            "by adjusting",
+            "the control input."
+          ],
+          "meaning": "PID 控制器通过调节控制输入来减小误差。",
+          "phonetic": "/ðə ˌpiː aɪ ˈdiː kənˈtroʊlər rɪˈduːsɪz ˈerər baɪ əˈdʒʌstɪŋ ðə kənˈtroʊl ˈɪnpʊt/",
+          "tip": "PID 可以逐个字母读作 P-I-D；controller 重音在 -TRO-；error 读 /ˈerər/，不要读成「爱若」。"
+        },
+        {
+          "id": "robot-control-4",
+          "text": "A stable system returns to its steady state after a small disturbance.",
+          "chunks": [
+            "A stable system",
+            "returns to its steady state",
+            "after a small disturbance."
+          ],
+          "meaning": "稳定的系统在受到小扰动后，会回到稳态。",
+          "phonetic": "/ə ˈsteɪbəl ˈsɪstəm rɪˈtɜːrnz tu ɪts ˈstedi steɪt ˈæftər ə smɔːl dɪˈstɜːrbəns/",
+          "tip": "stable 重音在 STA-；steady state 是「稳态」；disturbance 重音在 -TUR-，表示「扰动」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：Please explain closed-loop control in your own words. 用 3–4 句，把 feedback、error 和 PID 连起来说清楚。",
+        "steps": [
+          "先用一句话说明 control system 或 closed-loop control",
+          "说清 feedback 如何比较输出与参考值",
+          "用 PID 或稳定性收尾，最好接一个具体例子"
+        ],
+        "sample": "A control system adjusts a device's behavior to reach a desired goal. Closed-loop control uses feedback to compare the output with the reference. The PID controller reduces error by adjusting the control input. A stable system returns to its steady state after a small disturbance.",
+        "sampleTranslation": "控制系统通过调节设备的行为来达到期望目标。闭环控制利用反馈，把输出与参考值进行比较。PID 控制器通过调节控制输入来减小误差。稳定的系统在受到小扰动后，会回到稳态。",
+        "adapt": "把 the control input 换成具体对象，比如 a motor's speed 或 a robot arm's position；老师追问时，先说定义，再举自动控制课上的例子。"
+      }
+    },
+    {
+      "id": "robot-embedded",
+      "levelId": "robotics-english",
+      "number": "02",
+      "title": "嵌入式系统",
+      "englishTitle": "Embedded Systems",
+      "description": "从微控制器、外设到实时性，用英语讲清软硬件如何配合。",
+      "phrases": [
+        {
+          "id": "robot-embedded-1",
+          "text": "An embedded system combines hardware and software to perform a specific task.",
+          "chunks": [
+            "An embedded system",
+            "combines hardware and software",
+            "to perform a specific task."
+          ],
+          "meaning": "嵌入式系统把硬件和软件结合起来，完成一项特定任务。",
+          "phonetic": "/ən ɪmˈbedɪd ˈsɪstəm kəmˈbaɪnz ˈhɑːrdwer ænd ˈsɔːftwer tu pərˈfɔːrm ə spəˈsɪfɪk tæsk/",
+          "tip": "embedded 重音在 -BED-，结尾 -ed 读 /ɪd/；hardware、software 重音都在前面。perform a task 是「执行任务」。"
+        },
+        {
+          "id": "robot-embedded-2",
+          "text": "The microcontroller reads sensor signals and controls the motors through its input and output pins.",
+          "chunks": [
+            "The microcontroller",
+            "reads sensor signals",
+            "and controls the motors",
+            "through its input and output pins."
+          ],
+          "meaning": "微控制器读取传感器信号，并通过输入输出引脚控制电机。",
+          "phonetic": "/ðə ˌmaɪkroʊkənˈtroʊlər riːdz ˈsensər ˈsɪɡnəlz ænd kənˈtroʊlz ðə ˈmoʊtərz θruː ɪts ˈɪnpʊt ænd ˈaʊtpʊt pɪnz/",
+          "tip": "microcontroller 可以拆成 micro-controller 来读，重音在 -TRO-；signals 结尾 /z/ 要轻。pins 是芯片的「引脚」。"
+        },
+        {
+          "id": "robot-embedded-3",
+          "text": "An interrupt allows the processor to respond quickly to an urgent event.",
+          "chunks": [
+            "An interrupt",
+            "allows the processor",
+            "to respond quickly",
+            "to an urgent event."
+          ],
+          "meaning": "中断让处理器能够快速响应紧急事件。",
+          "phonetic": "/æn ˈɪntərʌpt əˈlaʊz ðə ˈproʊsesər tu rɪˈspɑːnd ˈkwɪkli tu ən ˈɜːrdʒənt ɪˈvent/",
+          "tip": "interrupt 作名词时重音在前面 IN-ter-rupt；processor 重音在 PRO-。respond to 后接事件，不要漏掉 to。"
+        },
+        {
+          "id": "robot-embedded-4",
+          "text": "Real-time systems must finish their tasks before the deadline.",
+          "chunks": [
+            "Real-time systems",
+            "must finish their tasks",
+            "before the deadline."
+          ],
+          "meaning": "实时系统必须在截止时间之前完成任务。",
+          "phonetic": "/ˈriːəl taɪm ˈsɪstəmz məst ˈfɪnɪʃ ðer tæsks bɪˈfɔːr ðə ˈdedlaɪn/",
+          "tip": "real-time 里的 time 是 /taɪm/；deadline 重音在 DEAD-line。实时系统强调「在截止时间内完成」，不一定只是「速度极快」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：How does a microcontroller work in an embedded system? 用 3–4 句，结合 sensor、interrupt 和实时性要求回答。",
+        "steps": [
+          "用定义句说明 embedded system 是什么",
+          "说 microcontroller 如何读传感器并控制电机",
+          "用 interrupt 或实时性补一个关键点"
+        ],
+        "sample": "An embedded system combines hardware and software to perform a specific task. The microcontroller reads sensor signals and controls the motors through its input and output pins. An interrupt allows the processor to respond quickly to an urgent event. Real-time systems must finish their tasks before the deadline.",
+        "sampleTranslation": "嵌入式系统把硬件和软件结合起来，完成一项特定任务。微控制器读取传感器信号，并通过输入输出引脚控制电机。中断让处理器能够快速响应紧急事件。实时系统必须在截止时间之前完成任务。",
+        "adapt": "把 sensor、motor 换成你项目中实际用到的输入和输出，例如按钮、LED、舵机或温度传感器。"
+      }
+    },
+    {
+      "id": "robot-robotics",
+      "levelId": "robotics-english",
+      "number": "03",
+      "title": "机器人学",
+      "englishTitle": "Robotics",
+      "description": "用英语说清机器人如何感知、规划、运动和控制。",
+      "phrases": [
+        {
+          "id": "robot-robotics-1",
+          "text": "Robotics is a field that brings together mechanics, electronics, and control.",
+          "chunks": [
+            "Robotics is a field",
+            "that brings together",
+            "mechanics, electronics,",
+            "and control."
+          ],
+          "meaning": "机器人学是一个把机械、电子和控制结合起来的领域。",
+          "phonetic": "/roʊˈbɑːtɪks ɪz ə fiːld ðæt brɪŋz təˈɡeðər məˈkænɪks ɪˌlekˈtrɑːnɪks ænd kənˈtroʊl/",
+          "tip": "robotics 重音在 -BOT-；mechanics 重音在 -CHAN-；electronics 重音在 -TRON-。bring together 表示「把……结合在一起」。"
+        },
+        {
+          "id": "robot-robotics-2",
+          "text": "Forward kinematics finds the robot's position and orientation from its joint angles.",
+          "chunks": [
+            "Forward kinematics",
+            "finds the robot's position",
+            "and orientation",
+            "from its joint angles."
+          ],
+          "meaning": "正运动学根据关节角度求出机器人的位置和姿态。",
+          "phonetic": "/ˈfɔːrwərd ˌkɪnəˈmætɪks faɪndz ðə ˈroʊbɑːts pəˈzɪʃən ænd ˌɔːriənˈteɪʃən frəm ɪts dʒɔɪnt ˈæŋɡəlz/",
+          "tip": "kinematics 重音在 -MAT-；orientation 重音在 -TA-，表示「姿态/朝向」；joint angles 是「关节角」。"
+        },
+        {
+          "id": "robot-robotics-3",
+          "text": "The robot uses sensors to perceive the environment and plans a safe path.",
+          "chunks": [
+            "The robot uses sensors",
+            "to perceive the environment",
+            "and plans a safe path."
+          ],
+          "meaning": "机器人利用传感器感知环境，并规划一条安全的路径。",
+          "phonetic": "/ðə ˈroʊbɑːt ˈjuːzɪz ˈsensərz tu pərˈsiːv ði ɪnˈvaɪrənmənt ænd plænz ə seɪf pæθ/",
+          "tip": "perceive 重音在 -CEIVE-；environment 重音在 -VI-；plans 结尾 /z/。safe path 是「安全路径」。"
+        },
+        {
+          "id": "robot-robotics-4",
+          "text": "Good control keeps the robot stable and accurate even when conditions change.",
+          "chunks": [
+            "Good control",
+            "keeps the robot stable and accurate",
+            "even when conditions change."
+          ],
+          "meaning": "好的控制能让机器人在环境变化时仍然稳定、准确。",
+          "phonetic": "/ɡʊd kənˈtroʊl kiːps ðə ˈroʊbɑːt ˈsteɪbəl ænd ˈækjərət ˈiːvən wen kənˈdɪʃənz tʃeɪndʒ/",
+          "tip": "accurate 重音在第一个音节 AC-cu-rate，读 /ˈækjərət/；conditions 重音在 -DI-。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：What do you learn in a robotics course? 用 3–4 句，把这门课的几个关键词连起来。",
+        "steps": [
+          "先用一句话说明 robotics 是什么",
+          "提到 kinematics 或 perception and planning",
+          "最后说 control 为什么重要"
+        ],
+        "sample": "Robotics is a field that brings together mechanics, electronics, and control. Forward kinematics finds the robot's position and orientation from its joint angles. The robot uses sensors to perceive the environment and plans a safe path. Good control keeps the robot stable and accurate even when conditions change.",
+        "sampleTranslation": "机器人学是一个把机械、电子和控制结合起来的领域。正运动学根据关节角度求出机器人的位置和姿态。机器人利用传感器感知环境，并规划一条安全的路径。好的控制能让机器人在环境变化时仍然稳定、准确。",
+        "adapt": "把你实际学过的内容替换进去，例如 inverse kinematics、trajectory planning 或 motor control；不熟的词不要硬说，讲清一个概念就够。"
+      }
+    },
+    {
+      "id": "robot-project",
+      "levelId": "robotics-english",
+      "number": "04",
+      "title": "课程项目：把理论做成系统",
+      "englishTitle": "Tell me about your project",
+      "description": "用「目标—方法—测试—收获」讲清一个机器人或嵌入式项目。",
+      "phrases": [
+        {
+          "id": "robot-project-1",
+          "text": "In my course project, we built a small mobile robot to follow a line and avoid obstacles.",
+          "chunks": [
+            "In my course project,",
+            "we built a small mobile robot",
+            "to follow a line",
+            "and avoid obstacles."
+          ],
+          "meaning": "在课程项目里，我们做了一台能循迹和避障的小型移动机器人。",
+          "phonetic": "/ɪn maɪ kɔːrs ˈprɑːdʒekt wi bɪlt ə smɔːl ˈmoʊbəl ˈroʊbɑːt tu ˈfɑːloʊ ə laɪn ænd əˈvɔɪd ˈɑːbstəkəlz/",
+          "tip": "course project 重音在 COURSE；project 作名词时重音在前面 PRO-ject；avoid 重音在 -VOID-，obstacles 重音在 OB-。"
+        },
+        {
+          "id": "robot-project-2",
+          "text": "I was responsible for the control program and the sensor data processing.",
+          "chunks": [
+            "I was responsible for",
+            "the control program",
+            "and the sensor data processing."
+          ],
+          "meaning": "我负责控制程序和传感器数据处理。",
+          "phonetic": "/aɪ wəz rɪˈspɑːnsəbəl fɔːr ðə kənˈtroʊl ˈproʊɡræm ænd ðə ˈsensər ˈdeɪtə ˈprɑːsesɪŋ/",
+          "tip": "be responsible for 是「负责」；sensor 是「传感器」，不要和 censor 混淆；data 在这里读 /ˈdeɪtə/。"
+        },
+        {
+          "id": "robot-project-3",
+          "text": "We tested the robot several times and improved its stability through repeated experiments.",
+          "chunks": [
+            "We tested the robot several times",
+            "and improved its stability",
+            "through repeated experiments."
+          ],
+          "meaning": "我们多次测试机器人，并通过反复实验提高了它的稳定性。",
+          "phonetic": "/wi ˈtestɪd ðə ˈroʊbɑːt ˈsevrəl taɪmz ænd ɪmˈpruːvd ɪts stəˈbɪləti θruː rɪˈpiːtɪd ɪkˈsperɪmənts/",
+          "tip": "stability 重音在 -BIL-；experiment 作名词重音在 -PER-，experiments 结尾 /ts/。repeated experiments 是「反复实验」。"
+        },
+        {
+          "id": "robot-project-4",
+          "text": "This project taught me how to turn theory into a working system.",
+          "chunks": [
+            "This project taught me",
+            "how to turn theory",
+            "into a working system."
+          ],
+          "meaning": "这个项目让我学会了如何把理论变成一个能运行的系统。",
+          "phonetic": "/ðɪs ˈprɑːdʒekt tɔːt miː haʊ tu tɜːrn ˈθɪəri ˈɪntuː ə ˈwɜːrkɪŋ ˈsɪstəm/",
+          "tip": "taught 是 teach 的过去式，读 /tɔːt/；theory 读 /ˈθɪəri/，重音在 THE-；turn A into B 是「把 A 变成 B」。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：Tell me about a robot or embedded project you have done. 用「目标—我的工作—测试结果—收获」回答，4 句左右。",
+        "steps": [
+          "用 In my course project ... 开头，说项目目标",
+          "说清你负责的部分",
+          "说如何测试、结果如何，最后说收获"
+        ],
+        "sample": "In my course project, we built a small mobile robot to follow a line and avoid obstacles. I was responsible for the control program and the sensor data processing. We tested the robot several times and improved its stability through repeated experiments. This project taught me how to turn theory into a working system.",
+        "sampleTranslation": "在课程项目里，我们做了一台能循迹和避障的小型移动机器人。我负责控制程序和传感器数据处理。我们多次测试机器人，并通过反复实验提高了它的稳定性。这个项目让我学会了如何把理论变成一个能运行的系统。",
+        "adapt": "换成你真实做过的课程设计、竞赛或实验。哪怕项目很小，只要讲清「你做了什么、怎么验证、学到什么」，就是好回答。"
+      }
+    },
+    {
+      "id": "robot-target",
+      "levelId": "robotics-english",
+      "number": "05",
+      "title": "上科大 080900：专业匹配与研究方向",
+      "englishTitle": "Why ShanghaiTech?",
+      "description": "把机器人工程背景、三门课程与上海科技大学 080900 电子科学与技术方向连起来。",
+      "phrases": [
+        {
+          "id": "robot-target-1",
+          "text": "I'm applying to the Electronic Science and Technology program at ShanghaiTech.",
+          "chunks": [
+            "I'm applying",
+            "to the Electronic Science",
+            "and Technology program",
+            "at ShanghaiTech."
+          ],
+          "meaning": "我正在申请上海科技大学的电子科学与技术项目。",
+          "phonetic": "/aɪm əˈplaɪɪŋ tu ði ɪˌlekˈtrɑːnɪk ˈsaɪəns ænd tekˈnɑːlədʒi ˈproʊɡræm æt ˈʃæŋhaɪ tek/",
+          "tip": "ShanghaiTech 读作 /ˈʃæŋhaɪ tek/；program 重音在前面 PRO-gram。上海科技大学信息科学与技术学院的 080900 专业名称是电子科学与技术。"
+        },
+        {
+          "id": "robot-target-2",
+          "text": "My background in control, embedded systems, and robotics has prepared me for this direction.",
+          "chunks": [
+            "My background",
+            "in control, embedded systems,",
+            "and robotics",
+            "has prepared me for this direction."
+          ],
+          "meaning": "我在控制、嵌入式和机器人方面的积累，为我申请这个方向打下了基础。",
+          "phonetic": "/maɪ ˈbækɡraʊnd ɪn kənˈtroʊl ɪmˈbedɪd ˈsɪstəmz ænd roʊˈbɑːtɪks həz prɪˈperd miː fər ðɪs dəˈrekʃən/",
+          "tip": "background 重音在 BACK；prepared 结尾 /d/；direction 重音在 -REC-。has prepared 用现在完成时，强调积累带来的结果。"
+        },
+        {
+          "id": "robot-target-3",
+          "text": "I'm interested in connecting control theory with embedded hardware to build reliable robotic systems.",
+          "chunks": [
+            "I'm interested in",
+            "connecting control theory",
+            "with embedded hardware",
+            "to build reliable robotic systems."
+          ],
+          "meaning": "我感兴趣的是，把控制理论与嵌入式硬件连接起来，做出可靠的机器人系统。",
+          "phonetic": "/aɪm ˈɪntrəstɪd ɪn kəˈnektɪŋ kənˈtroʊl ˈθɪəri wɪð ɪmˈbedɪd ˈhɑːrdwer tu bɪld rɪˈlaɪəbəl roʊˈbɑːtɪk ˈsɪstəmz/",
+          "tip": "connect A with B 是「把 A 和 B 连起来」；reliable 重音在 -LI-，表示「可靠的」。robotic systems 用形容词 robotic。"
+        },
+        {
+          "id": "robot-target-4",
+          "text": "I hope to work with faculty members who share my interest in intelligent systems.",
+          "chunks": [
+            "I hope to work",
+            "with faculty members",
+            "who share my interest",
+            "in intelligent systems."
+          ],
+          "meaning": "我希望跟随同样对智能系统感兴趣的老师们学习。",
+          "phonetic": "/aɪ hoʊp tu wɜːrk wɪð ˈfækəlti ˈmembərz huː ʃer maɪ ˈɪntrəst ɪn ɪnˈtelɪdʒənt ˈsɪstəmz/",
+          "tip": "faculty members 是「教师/教研人员」，faculty 重音在 FAC-；share my interest in ... 是「和我在……上有共同兴趣」；intelligent 重音在 -TEL-。"
+        }
+      ],
+      "challenge": {
+        "prompt": "老师问：Why do you want to study at ShanghaiTech's School of Information Science and Technology? 用 3–4 句，把机器人工程背景和 080900 电子科学与技术方向连起来。",
+        "steps": [
+          "说明你申请的是上海科技大学电子科学与技术项目",
+          "用 control、embedded systems、robotics 说明背景",
+          "说一个你想研究的具体连接点，例如 control + embedded hardware"
+        ],
+        "sample": "I'm applying to the Electronic Science and Technology program at ShanghaiTech's School of Information Science and Technology. My background in control, embedded systems, and robotics has prepared me for this direction. I'm interested in connecting control theory with embedded hardware to build reliable robotic systems. I hope to work with faculty members who share my interest in intelligent systems.",
+        "sampleTranslation": "我正在申请上海科技大学信息科学与技术学院的电子科学与技术项目。我在控制、嵌入式和机器人方面的积累，为我申请这个方向打下了基础。我感兴趣的是，把控制理论与嵌入式硬件连接起来，做出可靠的机器人系统。我希望跟随同样对智能系统感兴趣的老师们学习。",
+        "adapt": "把 intelligent systems 换成更具体的兴趣，比如 robot perception、motion control 或 embodied intelligence；研究方向以目标院校当年导师和项目介绍为准。"
+      }
+    },
+    {
+      "id": "robot-cv",
+      "levelId": "robotics-english",
+      "number": "06",
+      "title": "英文个人陈述与简历",
+      "englishTitle": "Your English story",
+      "description": "把专业背景、课程、技能与项目串成一段 60 秒英文自我介绍。",
+      "phrases": [
+        {
+          "id": "robot-cv-1",
+          "text": "I'm a senior majoring in robotics engineering at my university.",
+          "chunks": [
+            "I'm a senior",
+            "majoring in robotics engineering",
+            "at my university."
+          ],
+          "meaning": "我是机器人工程专业的大四学生。",
+          "phonetic": "/aɪm ə ˈsiːniər ˈmeɪdʒərɪŋ ɪn roʊˈbɑːtɪks ˌendʒɪˈnɪrɪŋ æt maɪ ˌjuːnɪˈvɜːrsəti/",
+          "tip": "把 my university 换成学校英文名；robotics 重音在 -BOT-，engineering 重音在 -NEER-。已经毕业的话，改成 I graduated with a degree in robotics engineering。"
+        },
+        {
+          "id": "robot-cv-2",
+          "text": "My coursework includes automatic control, embedded systems, and robotics.",
+          "chunks": [
+            "My coursework includes",
+            "automatic control,",
+            "embedded systems,",
+            "and robotics."
+          ],
+          "meaning": "我学过的课程包括自动控制、嵌入式系统和机器人学。",
+          "phonetic": "/maɪ ˈkɔːrsweɪk ɪnˈkluːdz ˌɔːtəˈmætɪk kənˈtroʊl ɪmˈbedɪd ˈsɪstəmz ænd roʊˈbɑːtɪks/",
+          "tip": "coursework 指「课程学习/课程」；include 后面列多项时用逗号，最后一项前加 and。automatic 重音在 -MAT-。"
+        },
+        {
+          "id": "robot-cv-3",
+          "text": "I have hands-on experience with microcontrollers, sensors, and C programming.",
+          "chunks": [
+            "I have hands-on experience",
+            "with microcontrollers,",
+            "sensors,",
+            "and C programming."
+          ],
+          "meaning": "我有微控制器、传感器和 C 语言编程的实践经历。",
+          "phonetic": "/aɪ hæv ˌhændz ˈɑːn ɪkˈspɪriəns wɪð ˌmaɪkroʊkənˈtroʊlərz ˈsensərz ænd ˈsiː ˈproʊɡræmɪŋ/",
+          "tip": "hands-on experience 是「亲自动手的实践经验」；microcontrollers 末尾 /z/；C programming 里的 C 读字母 /siː/。"
+        },
+        {
+          "id": "robot-cv-4",
+          "text": "I'm eager to learn, work in a team, and take on new challenges.",
+          "chunks": [
+            "I'm eager to learn,",
+            "work in a team,",
+            "and take on new challenges."
+          ],
+          "meaning": "我渴望学习、参与团队合作，并迎接新的挑战。",
+          "phonetic": "/aɪm ˈiːɡər tu lɜːrn wɜːrk ɪn ə tiːm ænd teɪk ɑːn nuː ˈtʃælɪndʒɪz/",
+          "tip": "be eager to do 是「渴望做」；take on challenges 是「迎接挑战」；challenges 结尾 /ɪz/。这句话适合放在个人陈述或英文简历的结尾。"
+        }
+      ],
+      "challenge": {
+        "prompt": "请准备一段 60 秒英文自我介绍，用于个人陈述或面试开场：专业背景—课程与技能—项目经历—读研目标。",
+        "steps": [
+          "用 I'm a senior majoring in ... 开头",
+          "用 coursework 和 hands-on experience 说课程与技能",
+          "用一句 This project taught me ... 收束项目，再表达读研目标"
+        ],
+        "sample": "Good morning, professors. I'm a senior majoring in robotics engineering at my university. My coursework includes automatic control, embedded systems, and robotics. I have hands-on experience with microcontrollers, sensors, and C programming. In my course project, I built a small mobile robot and was responsible for its control program. This project taught me how to turn theory into a working system. I'm eager to learn, work in a team, and take on new challenges. I hope to continue my study in intelligent systems at ShanghaiTech.",
+        "sampleTranslation": "各位教授早上好。我是机器人工程专业的大四学生。我学过的课程包括自动控制、嵌入式系统和机器人学。我有微控制器、传感器和 C 语言编程的实践经历。在课程项目里，我做了一台小型移动机器人，并负责它的控制程序。这个项目让我学会了如何把理论变成能运行的系统。我渴望学习、参与团队合作，并迎接新的挑战。我希望在上海科技大学继续学习智能系统方向。",
+        "adapt": "把学校名、项目细节和结尾的研究方向换成你的真实信息；正式提交的英文个人陈述/简历要更简洁，这份稿子先用来把口语练熟。"
       }
     }
   ],

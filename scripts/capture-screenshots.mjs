@@ -36,9 +36,9 @@ async function preparePage(viewport) {
   return { context, page };
 }
 
-// 1. Home — desktop, clean slate. The extra height shows the level tabs too.
+// 1. Home — desktop, clean slate. The extra height shows the level tabs and intro.
 {
-  const { context, page } = await preparePage({ width: 1440, height: 1180 });
+  const { context, page } = await preparePage({ width: 1440, height: 1220 });
   await page.screenshot({
     path: path.join(outputDir, 'home-desktop.png'),
     animations: 'disabled',
@@ -94,13 +94,13 @@ async function preparePage(viewport) {
       JSON.stringify({
         version: 1,
         completedUnits: {
-          'interview-intro': {
+          'robot-control': {
             completedAt: iso(-7),
             lastPracticedAt: iso(-7),
             nextReviewAt: iso(-1, 0),
             reviews: 1,
           },
-          'interview-motivation': {
+          'robot-embedded': {
             completedAt: iso(-3),
             lastPracticedAt: iso(-3),
             nextReviewAt: iso(1, 0),

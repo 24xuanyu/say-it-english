@@ -2,7 +2,7 @@
   "name": "say-it-english",
   "private": true,
   "version": "1.0.0",
-  "description": "开口说 · Say It — 从四级基础到考研复试的英语口语练习小站",
+  "description": "开口说 · Say It — 考研复试与机器人专业英语口语练习小站",
   "type": "module",
   "engines": {
     "node": ">=20.19"

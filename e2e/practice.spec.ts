@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+﻿import { expect, test, type Page } from '@playwright/test';
 
 const STORAGE_KEY = 'say-it-progress-v1';
 
@@ -46,9 +46,9 @@ test('visitors can open the emergency kit and close it with Escape', async ({ pa
 
   await expect(page).toHaveTitle(/开口说 · Say It/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('先开口');
-  await expect(page.locator('.level-tab')).toHaveCount(4);
-  await expect(page.locator('.level-tab.is-active')).toContainText('复试核心');
-  await expect(page.locator('.unit-card')).toHaveCount(4);
+  await expect(page.locator('.level-tab')).toHaveCount(5);
+  await expect(page.locator('.level-tab.is-active')).toContainText('机器人专业英语');
+  await expect(page.locator('.unit-card')).toHaveCount(6);
   await expect(page.getByRole('button', { name: /开始今天 10 分钟/ })).toBeVisible();
 
   await page.locator('.site-header .kit-button').click();
@@ -63,16 +63,17 @@ test('visitors can open the emergency kit and close it with Escape', async ({ pa
   expect(errors).toEqual([]);
 });
 
-test('learners can switch between the four levels and the choice is remembered', async ({
+test('learners can switch between the five levels and the choice is remembered', async ({
   page,
 }) => {
   const errors = watchRuntimeErrors(page);
   await clearSavedProgress(page);
 
-  await expect(page.locator('.level-tab')).toHaveCount(4);
-  await expect(page.locator('.level-tab.is-active')).toContainText('复试核心');
-  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('复试自我介绍');
-  await expect(page.locator('.hero__level')).toContainText('L3');
+  await expect(page.locator('.level-tab')).toHaveCount(5);
+  await expect(page.locator('.level-tab.is-active')).toContainText('机器人专业英语');
+  await expect(page.locator('.unit-card')).toHaveCount(6);
+  await expect(page.locator('.unit-card').first().locator('h3')).toHaveText('自动控制原理');
+  await expect(page.locator('.hero__level')).toContainText('L5');
 
   await page.locator('.level-tab').filter({ hasText: '复试冲刺' }).click();
   await expect(page.locator('.level-tab.is-active')).toContainText('复试冲刺');
@@ -107,11 +108,11 @@ test('a beginner can listen, record every sentence, finish a lesson, and keep pr
   await clearSavedProgress(page);
 
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
-  await expect(page).toHaveTitle(/复试自我介绍 · 开口说/);
-  await expect(page.getByRole('heading', { name: '复试自我介绍', level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle(/自动控制原理 · 开口说/);
+  await expect(page.getByRole('heading', { name: '自动控制原理', level: 1 })).toBeVisible();
   await expect(
     page.getByRole('heading', {
-      name: "Good morning, professors. I'm glad to be here for this interview.",
+      name: "A control system adjusts a device's behavior to reach a desired goal.",
       level: 2,
     }),
   ).toBeVisible();
@@ -131,7 +132,7 @@ test('a beginner can listen, record every sentence, finish a lesson, and keep pr
 
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), STORAGE_KEY);
   expect(saved.recordingCount).toBe(5);
-  expect(saved.completedUnits['interview-intro'].reviews).toBe(0);
+  expect(saved.completedUnits['robot-control'].reviews).toBe(0);
   expect(saved.activityDays).toHaveLength(1);
 
   await page.getByRole('button', { name: '回到今天', exact: true }).click();
@@ -185,7 +186,7 @@ test('due reviews advance the review date, and resetting progress requires confi
       JSON.stringify({
         version: 1,
         completedUnits: {
-          'interview-intro': {
+          'robot-control': {
             completedAt: iso(-3),
             lastPracticedAt: iso(-3),
             nextReviewAt: yesterday,
@@ -206,7 +207,7 @@ test('due reviews advance the review date, and resetting progress requires confi
   await expect(page.getByRole('button', { name: /复习第 01 课/ }).first()).toBeVisible();
   await page.locator('.review-banner').getByRole('button').click();
 
-  await expect(page.locator('.practice-progress__meta')).toContainText('复习 · L3 复试核心');
+  await expect(page.locator('.practice-progress__meta')).toContainText('复习 · L5 机器人专业英语');
   await expect(page.locator('.practice-progress__meta')).toContainText('短句 1 / 4');
 
   await completeWithRecordings(page);
@@ -214,8 +215,8 @@ test('due reviews advance the review date, and resetting progress requires confi
   await page.getByRole('button', { name: '看看我的进步', exact: true }).click();
 
   const reviewed = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), STORAGE_KEY);
-  expect(reviewed.completedUnits['interview-intro'].reviews).toBe(1);
-  expect(new Date(reviewed.completedUnits['interview-intro'].nextReviewAt).getTime()).toBeGreaterThan(Date.now());
+  expect(reviewed.completedUnits['robot-control'].reviews).toBe(1);
+  expect(new Date(reviewed.completedUnits['robot-control'].nextReviewAt).getTime()).toBeGreaterThan(Date.now());
   const firstUnit = page.locator('.progress-unit').first();
   await expect(firstUnit).toHaveClass(/is-done/);
   await expect(firstUnit.locator('.progress-unit__review')).toContainText('下次复习：');
@@ -259,7 +260,7 @@ test('on a phone, learners can skip without a microphone and still keep the less
   await page.getByRole('button', { name: /开始今天 10 分钟/ }).click();
   await expect(
     page.getByRole('heading', {
-      name: "Good morning, professors. I'm glad to be here for this interview.",
+      name: "A control system adjusts a device's behavior to reach a desired goal.",
       level: 2,
     }),
   ).toBeVisible();
@@ -287,3 +288,4 @@ test('on a phone, learners can skip without a microphone and still keep the less
   await noOverflow();
   expect(errors).toEqual([]);
 });
+
